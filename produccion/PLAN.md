@@ -15,8 +15,8 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 5 dic | 3 | ¿Cuántas hojas tiene el árbol? | Sí | Publicado (TI-XDQHGxYQ) |
 | 6 dic | 4 | El arroyo que canta | No | Publicado (Sw659KvRYiI) |
 | 7 dic | 5 | La bufanda perdida del Abuelo Musgo | Sí | Publicado (t3RbUAnUipk) |
-| 8 dic | 6 | Hojas rojas, amarillas y marrones (colores) | No | Programado 18:00 (ZbZYN4SenKg) |
-| 9 dic | 7 | Wini no quiere dormir (rutina de la noche) | No | Pendiente |
+| 8 dic | 6 | Hojas rojas, amarillas y marrones (colores) | No | Publicado (ZbZYN4SenKg) |
+| 9 dic | 7 | Wini no quiere dormir (rutina de la noche) | No | Programado 18:00 (aVSG1O1KzV4) |
 | 10 dic | 8 | Nubi se pone gris (el enojo y respirar) | Sí | Pendiente |
 | 11 dic | 9 | La ardilla que guardaba nueces (compartir) | No | Pendiente |
 | 12 dic | 10 | La fiesta de la cosecha (repaso) | No | Pendiente |
