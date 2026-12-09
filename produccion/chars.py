@@ -12,7 +12,7 @@ def mixc(c1, c2, k):
 
 def wini(x, base_y, s=0.48, hop=0.0, breathe=0.0, lx=0.0, ly=0.0, blink=1.0, talk=0.0, yawn=0.0,
          happy=0.0, worried=0.0, surprise=0.0, glow=0.0, star_dim=1.0, arm_l=0.0, arm_r=0.0, wave=0.0,
-         squash=0.0, carry=None):
+         squash=0.0, carry=None, hat=None, front=None):
     """arm_l / arm_r: 0 = down, 1 = raised. carry: svg snippet drawn at the right hand (local coords)."""
     eye_ry, pupil_ry = 70 * max(blink, 0.1), 30 * max(blink, 0.1)
     big = 1 + 0.15 * surprise
@@ -29,6 +29,8 @@ def wini(x, base_y, s=0.48, hop=0.0, breathe=0.0, lx=0.0, ly=0.0, blink=1.0, tal
     o.append(f'<ellipse cx="320" cy="660" rx="60" ry="32" fill="#E07A28" stroke="{INK}" stroke-width="10"/>')
     o.append(f'<ellipse cx="480" cy="660" rx="60" ry="32" fill="#E07A28" stroke="{INK}" stroke-width="10"/>')
     o.append(f'<ellipse cx="400" cy="{440 - breathe:.1f}" rx="{230 + breathe * 0.5:.1f}" ry="{215 + breathe * 0.3:.1f}" fill="#F28C38" stroke="{INK}" stroke-width="12"/>')
+    if hat:
+        o.append(hat)
     for ex in (320, 480):
         o.append(f'<ellipse cx="{ex}" cy="400" rx="{62 * big:.1f}" ry="{eye_ry * big:.1f}" fill="#FFFFFF" stroke="{INK}" stroke-width="10"/>')
         if blink > 0.3:
@@ -62,8 +64,25 @@ def wini(x, base_y, s=0.48, hop=0.0, breathe=0.0, lx=0.0, ly=0.0, blink=1.0, tal
     o.append(f'<path d="M625 430 Q{680 + 10 * arm_r:.1f} {400 - 100 * arm_r + wave:.1f} {670 + 10 * arm_r:.1f} {ryy:.1f}" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/>')
     if carry:
         o.append(f'<g transform="translate({670 + 10 * arm_r:.1f},{ryy:.1f})">{carry}</g>')
+    if front:
+        o.append(front)
     o.append('</g>')
     return "".join(o)
+
+
+def chispa(x, y, t, sleepy=0.0, glow=1.0):
+    flap = abs(math.sin(t * 22))
+    tw = (0.75 + 0.25 * math.sin(t * 6)) * glow
+    e = 4.5 * (1 - 0.8 * sleepy)
+    return (f'<g transform="translate({x:.1f},{y:.1f})">'
+            f'<circle cx="0" cy="18" r="80" fill="url(#glow)" opacity="{tw:.2f}"/>'
+            f'<ellipse cx="-14" cy="-18" rx="{16 * (0.5 + 0.5 * flap):.1f}" ry="22" fill="#E8F6FF" stroke="{INK}" stroke-width="3" opacity="0.85" transform="rotate(-25 -14 -18)"/>'
+            f'<ellipse cx="14" cy="-18" rx="{16 * (0.5 + 0.5 * flap):.1f}" ry="22" fill="#E8F6FF" stroke="{INK}" stroke-width="3" opacity="0.85" transform="rotate(25 14 -18)"/>'
+            f'<ellipse cx="0" cy="22" rx="17" ry="20" fill="#FFE45C" stroke="{INK}" stroke-width="4"/>'
+            f'<circle cx="0" cy="-6" r="19" fill="#4A3B6B" stroke="{INK}" stroke-width="4"/>'
+            f'<circle cx="-7" cy="-8" r="{e:.1f}" fill="#FFFFFF"/><circle cx="7" cy="-8" r="{e:.1f}" fill="#FFFFFF"/>'
+            f'<path d="M-6 2 Q0 7 6 2" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+            f'<path d="M-6 -24 Q-12 -40 -18 -44 M6 -24 Q12 -40 18 -44" stroke="{INK}" stroke-width="3" fill="none"/></g>')
 
 
 def scarf(x, y, s=1.0, rot=0.0, flutter=0.0):
