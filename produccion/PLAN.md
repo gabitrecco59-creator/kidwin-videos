@@ -1,7 +1,8 @@
 # Calendario de publicación — kidwin-ai (El Valle de Wini)
 
 Decisión del dueño del canal (6 dic 2026): **un episodio por día, publicado a las 18:00 (hora Argentina)**.
-La voz (vidIQ, ~26 créditos por episodio) va solo en 1 de cada 3; el resto son episodios musicales sin narración.
+**Desde el 9 dic: el dueño pidió no gastar más créditos de vidIQ → todos los episodios van SIN voz (musicales).** (Antes: voz en 1 de cada 3.)
+Cupos diarios de subida: Windsor 1 por día (plan de prueba, marca made_for_kids) + vidIQ 3 por día (el canal está configurado como creado para niños).
 Créditos de vidIQ: 97 el 6 dic, ~70 el 7 dic; se renuevan a 150 el 4 ene 2027.
 
 Cada día, a las 13:00: producir el episodio, subirlo a `videos/`, y programarlo con Windsor
@@ -16,11 +17,14 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 6 dic | 4 | El arroyo que canta | No | Publicado (Sw659KvRYiI) |
 | 7 dic | 5 | La bufanda perdida del Abuelo Musgo | Sí | Publicado (t3RbUAnUipk) |
 | 8 dic | 6 | Hojas rojas, amarillas y marrones (colores) | No | Publicado (ZbZYN4SenKg) |
-| 9 dic | 7 | Wini no quiere dormir (rutina de la noche) | No | Programado 18:00 (aVSG1O1KzV4) |
-| 10 dic | 8 | Nubi se pone gris (el enojo y respirar) | Sí | Pendiente |
-| 11 dic | 9 | La ardilla que guardaba nueces (compartir) | No | Pendiente |
-| 12 dic | 10 | La fiesta de la cosecha (repaso) | No | Pendiente |
-| 13 dic | 11 | El primer copo (la nieve) | Sí | Pendiente |
+| 9 dic | 7 | Wini no quiere dormir (rutina de la noche) | No | Publicado 18:00 (aVSG1O1KzV4) |
+| 9 dic | 8 | Nubi se pone gris (respirar) | No | Publicado (RrN7q2F26jY) |
+| 9 dic | 9 | ¿Cuántas estrellas hay? (contar 1-5) | No | Publicado (MqacjjWajOQ) |
+| 9 dic | 10 | Formas en las nubes | No | Publicado |
+| 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Pendiente |
+| 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Pendiente |
+| 12 dic | 13 | La fiesta de la cosecha (repaso) | No | Pendiente |
+| 13 dic | 14 | El primer copo (la nieve) | No | Pendiente |
 
 ## Notas de producción
 - `chars.py` tiene a Wini, el Abuelo Musgo y la bufanda como funciones reutilizables; usarlo en los episodios nuevos.
