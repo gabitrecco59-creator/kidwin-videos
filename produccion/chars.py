@@ -164,3 +164,55 @@ def abuelo(x, base_y, s=0.9, talk=0.0, blink=1.0, happy=0.0, sad=0.0, sleepy=0.0
         o.append(f'<circle cx="{fx}" cy="{fy}" r="{r * 0.45:.1f}" fill="#F2A33A"/>')
     o.append('</g>')
     return "".join(o)
+
+
+def acorn(x, y, s=1.0, rot=0.0):
+    return (f'<g transform="translate({x:.1f},{y:.1f}) rotate({rot:.1f}) scale({s:.3f})">'
+            f'<ellipse cx="0" cy="8" rx="17" ry="21" fill="#D9A15B" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M-21 -4 Q0 -24 21 -4 Q0 4 -21 -4 Z" fill="#8B5A2B" stroke="{INK}" stroke-width="4"/>'
+            f'<path d="M0 -16 L2 -26" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
+            f'<path d="M-10 -8 L10 -8" stroke="#6E4422" stroke-width="2"/></g>')
+
+
+def squirrel(x, base_y, s=0.9, face=1, blink=1.0, happy=0.0, think=0.0, chew=0.0, sleepy=0.0, hop=0.0,
+             tail_swish=0.0, hug=0.0, carry=None):
+    """Ardi the squirrel. face=1 looks right, -1 looks left. base_y = ground."""
+    o = [f'<g transform="translate({x:.1f},{base_y - hop:.1f}) scale({s * face:.3f},{s:.3f})">']
+    o.append('<ellipse cx="0" cy="0" rx="70" ry="12" fill="#000" opacity="0.12"/>')
+    sw = 8 * math.sin(tail_swish)
+    o.append(f'<path d="M-40 -30 C-120 -40 -130 -150 -80 -190 C-40 -220 10 -200 0 -160 C-10 -130 -60 -150 -60 -110 '
+             f'C-60 -80 -30 -70 -20 -50 Z" fill="#C8783E" stroke="{INK}" stroke-width="6" stroke-linejoin="round" '
+             f'transform="rotate({sw:.1f} -40 -30)"/>')
+    o.append(f'<path d="M-70 -170 C-50 -185 -25 -180 -22 -160" stroke="#E2A06A" stroke-width="10" fill="none" stroke-linecap="round" '
+             f'transform="rotate({sw:.1f} -40 -30)"/>')
+    o.append(f'<ellipse cx="0" cy="-55" rx="48" ry="58" fill="#C8783E" stroke="{INK}" stroke-width="6"/>')
+    o.append('<ellipse cx="10" cy="-48" rx="28" ry="40" fill="#F4E1C6"/>')
+    o.append(f'<ellipse cx="-20" cy="-4" rx="22" ry="10" fill="#B06A33" stroke="{INK}" stroke-width="5"/>')
+    o.append(f'<ellipse cx="26" cy="-4" rx="22" ry="10" fill="#B06A33" stroke="{INK}" stroke-width="5"/>')
+    # head
+    o.append(f'<path d="M5 -150 L12 -185 L30 -155 Z" fill="#C8783E" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>')
+    o.append(f'<circle cx="22" cy="-125" r="42" fill="#C8783E" stroke="{INK}" stroke-width="6"/>')
+    o.append('<ellipse cx="45" cy="-112" rx="22" ry="16" fill="#F4E1C6"/>')
+    o.append(f'<ellipse cx="63" cy="-118" rx="8" ry="6" fill="{INK}"/>')
+    ey = min(blink, 1 - 0.9 * sleepy)
+    if ey > 0.3:
+        o.append(f'<ellipse cx="34" cy="-135" rx="9" ry="{11 * ey:.1f}" fill="{INK}"/><circle cx="37" cy="-139" r="3" fill="#FFFFFF"/>')
+    else:
+        o.append(f'<path d="M24 -134 Q34 -127 44 -134" stroke="{INK}" stroke-width="4" fill="none" stroke-linecap="round"/>')
+    if think > 0.05:
+        o.append(f'<path d="M24 -152 L44 {-150 - 4 * think:.1f}" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>')
+    o.append('<ellipse cx="38" cy="-106" rx="9" ry="5" fill="#FF8FB8" opacity="0.8"/>')
+    if chew > 0:
+        o.append(f'<ellipse cx="52" cy="-100" rx="{6 + 2 * chew:.1f}" ry="{2 + 5 * chew:.1f}" fill="{INK}"/>')
+        o.append(f'<circle cx="30" cy="-108" r="{10 + 6 * chew:.1f}" fill="#C8783E" opacity="0.9"/>')
+    else:
+        c = 6 * happy
+        o.append(f'<path d="M44 -100 Q52 {-98 + c:.1f} 60 -101" stroke="{INK}" stroke-width="4" fill="none" stroke-linecap="round"/>')
+    # arms (hug the pile when hug>0)
+    ax = 40 + 25 * hug
+    o.append(f'<path d="M15 -70 Q{ax:.1f} -60 {ax + 15:.1f} {-45 + 15 * hug:.1f}" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/>')
+    o.append(f'<path d="M15 -70 Q{ax:.1f} -60 {ax + 15:.1f} {-45 + 15 * hug:.1f}" stroke="#C8783E" stroke-width="6" fill="none" stroke-linecap="round"/>')
+    if carry:
+        o.append(f'<g transform="translate({ax + 18:.1f},-48)">{carry}</g>')
+    o.append('</g>')
+    return "".join(o)
