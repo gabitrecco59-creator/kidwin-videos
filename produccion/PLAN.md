@@ -21,8 +21,8 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 9 dic | 8 | Nubi se pone gris (respirar) | No | Publicado (RrN7q2F26jY) |
 | 9 dic | 9 | ¿Cuántas estrellas hay? (contar 1-5) | No | Publicado (MqacjjWajOQ) |
 | 9 dic | 10 | Formas en las nubes | No | Publicado (62p4rqf9mIQ) |
-| 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Programado 18:00 (QDQKIVm0ksc) |
-| 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Pendiente |
+| 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Publicado (QDQKIVm0ksc) |
+| 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Programado 18:00 (pj-AmGIQ7ow) |
 | 12 dic | 13 | La fiesta de la cosecha (repaso) | No | Pendiente |
 | 13 dic | 14 | El primer copo (la nieve) | No | Pendiente |
 
