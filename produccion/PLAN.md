@@ -38,7 +38,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Publicado 18:00 (pj-AmGIQ7ow) |
 | 12 dic | 13 | ¿Qué hay en el huevo? (3D, nace Dino) | No | Programado 18:00 por Windsor (celMfoprAKc) |
 | 13 dic | 14 | La pelota saltarina (3D, Tito) | No | Programado 18:00 por vidIQ (zRxHFeTUYQE) |
-| 14 dic | 15 | Nubi está triste (3D, vertical) | No | En render; subir el 13 con Windsor para 18:00 del 14 |
+| 14 dic | 15 | Nubi está triste (3D, vertical) | No | Listo (videos/ep15_nubi_3d.mp4); subir el 13 con Windsor para 18:00 del 14 |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
