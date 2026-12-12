@@ -22,9 +22,17 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 9 dic | 9 | ¿Cuántas estrellas hay? (contar 1-5) | No | Publicado (MqacjjWajOQ) |
 | 9 dic | 10 | Formas en las nubes | No | Publicado (62p4rqf9mIQ) |
 | 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Publicado (QDQKIVm0ksc) |
-| 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Programado 18:00 (pj-AmGIQ7ow) |
+| 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Publicado 18:00 (pj-AmGIQ7ow) |
 | 12 dic | 13 | La fiesta de la cosecha (repaso) | No | Pendiente |
 | 13 dic | 14 | El primer copo (la nieve) | No | Pendiente |
+
+## Videos largos (16:9, para la tele)
+| Fecha | Video | Duración | Estado |
+| --- | --- | --- | --- |
+| 12 dic | Cuentos tranquilos para dormir (eps 1, 6, 11, 12, 8, 10, 4, 9, 7) | 7:02 | Programado 20:00 por vidIQ (8HPCBR3EUVY) |
+
+Se arma con `produccion/tv/` (placas de intro/cierre en `cards.py`, `seg.sh` pasa cada episodio vertical a 1920x1080 con fondo desenfocado, `list.txt` es el orden). Capítulos en la descripción, cada uno de 10 s o más.
+Idea para más adelante: una recopilación por semana con los episodios nuevos, siempre a la noche.
 
 ## Notas de producción
 - `chars.py` tiene a Wini, el Abuelo Musgo y la bufanda como funciones reutilizables; usarlo en los episodios nuevos.
