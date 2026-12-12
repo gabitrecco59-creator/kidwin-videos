@@ -47,9 +47,17 @@ static float sdCap(v3 p, v3 a, v3 b, float r) {
   return len(sub(pa, mul(ba, h))) - r;
 }
 static float sdTaper(v3 p, v3 a, v3 b, float r1, float r2) {
-  v3 pa = sub(p, a), ba = sub(b, a);
-  float h = clampf(dot(pa, ba) / dot(ba, ba), 0, 1);
-  return (len(sub(pa, mul(ba, h))) - (r1 + (r2 - r1) * h)) * 0.9f;
+  // exact round cone (IQ)
+  v3 ba = sub(b, a);
+  float l2 = dot(ba, ba), rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1.0f / l2;
+  v3 pa = sub(p, a);
+  float y = dot(pa, ba), z = y - l2;
+  v3 w = sub(mul(pa, l2), mul(ba, y));
+  float x2 = dot(w, w), y2 = y * y * l2, z2 = z * z * l2;
+  float k = (rr > 0 ? 1.f : -1.f) * rr * rr * x2;
+  if ((z > 0 ? 1.f : -1.f) * a2 * z2 > k) return sqrtf(x2 + z2) * il2 - r2;
+  if ((y > 0 ? 1.f : -1.f) * a2 * y2 < k) return sqrtf(x2 + y2) * il2 - r1;
+  return (sqrtf(x2 * a2 * il2) + y * rr) * il2 - r1;
 }
 static float sdBox(v3 p, v3 b, float r) {
   v3 a = V(fabsf(p.x) - b.x, fabsf(p.y) - b.y, fabsf(p.z) - b.z);
@@ -329,7 +337,7 @@ static H charSDF(int ci, v3 p) {
       float shell = sdEll(sub(q, V(0, 0.72f, 0)), V(1.0f, 0.68f, 1.1f));
       shell = smax(shell, 0.40f - q.y, 0.05f);
       h = hm(h, mk(shell, M_ACC1, ci));
-      h = hm(h, mk(sdEll(sub(q, V(0, 0.42f, 0)), V(1.06f, 0.13f, 1.16f)), M_ACC3, ci));
+      h = hm(h, mk(sdFoot(sub(q, V(0, 0.42f, 0)), V(1.06f, 0.13f, 1.16f)), M_ACC3, ci));
       h = hm(h, mk(sdCap(q, V(0.3f, 1.3f, -0.1f), V(0.3f, 1.58f, -0.1f), 0.06f), M_WHITE, ci));
       h = hm(h, mk(sdEll(sub(q, V(0.3f, 1.62f, -0.1f)), V(0.2f, 0.11f, 0.2f)), M_DARK, ci));
       body = len(sub(q, V(0, 0.98f, 1.25f))) - 0.42f;
@@ -352,7 +360,7 @@ static H charSDF(int ci, v3 p) {
       for (int s = -1; s <= 1; s += 2) {
         v3 wq = sub(q, V(s * 0.12f, 1.52f, -0.12f));
         wq = rotZ(wq, s * (0.35f + 0.6f * sinf(c->ex1)));
-        h = hm(h, mk(sdEll(sub(wq, V(s * 0.28f, 0.05f, 0)), V(0.30f, 0.035f, 0.17f)), M_WING, ci));
+        h = hm(h, mk(sdFoot(sub(wq, V(s * 0.28f, 0.05f, 0)), V(0.30f, 0.035f, 0.17f)), M_WING, ci));
         v3 tip = V(s * 0.2f + w * 0.3f, 1.98f, 0.32f);
         h = hm(h, mk(sdCap(q, V(s * 0.07f, 1.72f, 0.2f), tip, 0.015f), M_DARK, ci));
         h = hm(h, mk(len(sub(q, tip)) - 0.045f, M_GLOW, ci));
@@ -402,7 +410,7 @@ static H charSDF(int ci, v3 p) {
         h = hm(h, mk(sdTaper(q, V(s * 0.24f, 2.25f, 0.05f), V(s * 0.32f, 2.55f, -0.08f), 0.08f, 0.02f), M_ACC2, ci));
         v3 wq = sub(q, V(s * 0.42f, 1.38f, -0.48f));
         wq = rotZ(rotY(wq, s * 0.5f), s * (0.3f + 0.5f * sinf(c->ex1 * 3.f)));
-        h = hm(h, mk(sdEll(sub(wq, V(s * 0.3f, 0.1f, 0)), V(0.34f, 0.24f, 0.04f)), M_ACC1, ci));
+        { v3 ww2 = sub(wq, V(s * 0.3f, 0.1f, 0)); h = hm(h, mk(sdFoot(V(ww2.x, ww2.z, ww2.y), V(0.34f, 0.045f, 0.24f)), M_ACC1, ci)); }
         h = hm(h, mk(len(sub(q, V(s * 0.08f, 1.70f, 0.82f))) - 0.03f, M_DARK, ci));
       }
       const float sp[5][3] = {{0, 2.32f, -0.25f}, {0, 2.0f, -0.55f}, {0, 1.45f, -0.72f}, {0, 0.95f, -0.72f}, {0, 0.6f, -0.85f}};

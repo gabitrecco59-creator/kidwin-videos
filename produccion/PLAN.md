@@ -37,12 +37,14 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Publicado (QDQKIVm0ksc) |
 | 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Publicado 18:00 (pj-AmGIQ7ow) |
 | 12 dic | 13 | ¿Qué hay en el huevo? (3D, nace Dino) | No | Programado 18:00 por Windsor (celMfoprAKc) |
-| 13 dic | 14 | Short 3D con otro protagonista (ideas: la pelota de Tito, Nubi y la lluvia, el primer copo) | No | Pendiente |
+| 13 dic | 14 | La pelota saltarina (3D, Tito) | No | En render |
+| 14 dic | 15 | Nubi está triste o Dino quiere volar (3D, vertical) | No | Pendiente |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
 | --- | --- | --- |
-| 13 dic | Largo #1: intro + 4 cuentos + canción + cierre (~9 min) | Pendiente |
+| 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
+| 14 dic | Largo #2: nuevos (Dino quiere volar, La gran carrera, ¡A las escondidas!) + repetidos del #1 (baile, ¿Quién es?, cumple, noche) | Pendiente |
 
 ## Videos largos (16:9, para la tele)
 | Fecha | Video | Duración | Estado |
@@ -51,6 +53,12 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 
 Se arma con `produccion/tv/` (placas de intro/cierre en `cards.py`, `seg.sh` pasa cada episodio vertical a 1920x1080 con fondo desenfocado, `list.txt` es el orden). Capítulos en la descripción, cada uno de 10 s o más.
 Idea para más adelante: una recopilación por semana con los episodios nuevos, siempre a la noche.
+
+## Cómo se arma cada día (3D)
+- Cuentos listos con cámaras 16:9 y 9:16: st_huevo, st_pelota, st_nubi, st_cumple, st_noche, st_volar, st_carrera, st_escondite (este último necesita revisar cámaras).
+- Juegos/canción/fijos: st_quien, seg_baile, seg_contar, seg_io (intro y cierre; ya renderizados, se reutilizan).
+- Short del día: `python3 produce.py seg <cuento> v 24` (~1 h de render). Largo: `python3 produce.py long largoNN seg_io_intro ... seg_io_outro` (los segmentos ya hechos se reutilizan; cada cuento nuevo ~10-15 min de render a 12 cuadros/s).
+- Revisar siempre unas imágenes sueltas antes del render completo.
 
 ## Notas de producción
 - `chars.py` tiene a Wini, el Abuelo Musgo y la bufanda como funciones reutilizables; usarlo en los episodios nuevos.
