@@ -8,6 +8,8 @@ import valley as V
 
 DUR = 64.0
 TITLE = 'Nubi está triste'
+HOOK = ['¿Por qué', 'llora Nubi?']
+END = '¡Gracias, Nubi!'
 
 
 def build(aspect='h'):
