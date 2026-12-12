@@ -37,7 +37,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Publicado (QDQKIVm0ksc) |
 | 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Publicado 18:00 (pj-AmGIQ7ow) |
 | 12 dic | 13 | ¿Qué hay en el huevo? (3D, nace Dino) | No | Programado 18:00 por Windsor (celMfoprAKc) |
-| 13 dic | 14 | La pelota saltarina (3D, Tito) | No | En render |
+| 13 dic | 14 | La pelota saltarina (3D, Tito) | No | Programado 18:00 por vidIQ (zRxHFeTUYQE) |
 | 14 dic | 15 | Nubi está triste o Dino quiere volar (3D, vertical) | No | Pendiente |
 
 ### Videos largos 3D (20:00)
