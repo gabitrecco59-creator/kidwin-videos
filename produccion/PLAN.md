@@ -36,7 +36,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 9 dic | 10 | Formas en las nubes | No | Publicado (62p4rqf9mIQ) |
 | 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Publicado (QDQKIVm0ksc) |
 | 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Publicado 18:00 (pj-AmGIQ7ow) |
-| 12 dic | 13 | ¿Qué hay en el huevo? (3D, nace Dino) | No | En producción |
+| 12 dic | 13 | ¿Qué hay en el huevo? (3D, nace Dino) | No | Programado 18:00 por Windsor (celMfoprAKc) |
 | 13 dic | 14 | Short 3D con otro protagonista (ideas: la pelota de Tito, Nubi y la lluvia, el primer copo) | No | Pendiente |
 
 ### Videos largos 3D (20:00)

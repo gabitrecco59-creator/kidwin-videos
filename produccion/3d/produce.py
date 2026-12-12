@@ -115,7 +115,12 @@ def seg(module, aspect='h', fps=12, title=True):
     W, H = OUTSIZE[aspect]
     pngs = []
     big = 92 if aspect == 'h' else 120
-    if title and not ovs and module not in ('seg_io_intro', 'seg_io_outro'):
+    if aspect == 'v' and hasattr(m, 'HOOK'):
+        pngs.append((0.15, 3.0, text_png(base + '_hook.png', m.HOOK, W, H, int(H * 0.15), big)))
+        if hasattr(m, 'END'):
+            pngs.append((dur - 3.4, dur - 0.1, text_png(base + '_end.png', [m.END], W, H, int(H * 0.15), big)))
+        ovs = []
+    elif title and not ovs and module not in ('seg_io_intro', 'seg_io_outro'):
         pngs.append((0.4, 3.4, text_png(base + '_title.png', [name], W, H, int(H * 0.17), big)))
     for k, (t0, t1, lines) in enumerate(ovs):
         if lines is None:
@@ -131,7 +136,7 @@ def seg(module, aspect='h', fps=12, title=True):
     if module == 'seg_io_outro':
         pngs.append((1.0, dur - 0.4, text_png(base + '_title.png', ['¡Hasta mañana!'], W, H, int(H * 0.16), int(big * 1.1),
                                              sub='un cuento nuevo cada día')))
-    finish(video, wav, pngs, aspect, final, dur)
+    finish(video, wav, pngs, aspect, final, dur, fade=(aspect == 'h'))
     return final, dur, name
 
 

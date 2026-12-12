@@ -8,6 +8,8 @@ import valley as V
 
 DUR = 62.0
 TITLE = 'La pelota saltarina'
+HOOK = ['¡La pelota', 'se escapa!']
+END = '¡A jugar!'
 
 
 def build(aspect='h'):

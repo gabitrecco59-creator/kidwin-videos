@@ -328,8 +328,7 @@ static H charSDF(int ci, v3 p) {
     case 4: {
       float shell = sdEll(sub(q, V(0, 0.72f, 0)), V(1.0f, 0.68f, 1.1f));
       shell = smax(shell, 0.40f - q.y, 0.05f);
-      float bump = 0.04f * vnoise(q.x * 6.f + 3.f, q.z * 6.f) * smst(1.0f, 1.3f, q.y);
-      h = hm(h, mk(shell - bump, M_ACC1, ci));
+      h = hm(h, mk(shell, M_ACC1, ci));
       h = hm(h, mk(sdEll(sub(q, V(0, 0.42f, 0)), V(1.06f, 0.13f, 1.16f)), M_ACC3, ci));
       h = hm(h, mk(sdCap(q, V(0.3f, 1.3f, -0.1f), V(0.3f, 1.58f, -0.1f), 0.06f), M_WHITE, ci));
       h = hm(h, mk(sdEll(sub(q, V(0.3f, 1.62f, -0.1f)), V(0.2f, 0.11f, 0.2f)), M_DARK, ci));
@@ -642,7 +641,7 @@ static H propSDF(int pi, v3 pw) {
 }
 
 // ---------------- scene map ----------------
-static __thread int g_list[MAXC + MAXP], g_nl = 0, g_use = 0, g_noground = 0;
+static __thread int g_list[MAXC + MAXP], g_nl = 0, g_use = 0, g_noground = 0, g_onlydyn = 0;
 static inline void objSphere(int o, v3 *c, float *r) {
   if (o >= 100) {
     const Char *ch = &CH[o - 100]; const CDef *d = &CD[ch->type];
@@ -654,6 +653,7 @@ static void buildList(v3 ro, v3 rd, float margin, int skipSky) {
   g_nl = 0;
   for (int i = 0; i < NP; i++) {
     if (PR[i].dyn && !g_dyn) continue;
+    if (g_onlydyn && !PR[i].dyn) continue;
     if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI)) continue;
     v3 c; float r; objSphere(i, &c, &r); r += margin;
     v3 oc = sub(c, ro); float b = dot(oc, rd);
@@ -937,6 +937,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
 }
 
 static __thread int g_lastKey; static __thread float g_lastT;
+static __thread v3 g_amb, g_dir, g_hp; static __thread float g_sh;
 static v3 render(v3 ro, v3 rd) {
   float t = 0.05f; H h = mk(1e9f, M_SKY, -1);
   int hit = 0;
@@ -949,11 +950,25 @@ static v3 render(v3 ro, v3 rd) {
     if (h.d < 0.0009f * t) { hit = 1; break; }
     t += h.d;
   }
-  g_use = 0;
   v3 sky = skyCol(rd);
   g_lastKey = hit ? (h.id + 2) * 32 + h.m : 0; g_lastT = hit ? t : 1e4f;
-  if (!hit) return sky;
+  if (!hit) { g_amb = sky; g_dir = V(0, 0, 0); g_sh = 1; return sky; }
   v3 p = add(ro, mul(rd, t));
+  // local object list around the hit point for normal + AO
+  {
+    int nl = 0;
+    for (int i = 0; i < NP; i++) {
+      if (PR[i].dyn && !g_dyn) continue;
+      v3 c; float r; objSphere(i, &c, &r);
+      if (len(sub(p, c)) - r < 0.7f) g_list[nl++] = i;
+    }
+    if (g_dyn)
+      for (int i = 0; i < NC; i++) {
+        v3 c; float r; objSphere(100 + i, &c, &r);
+        if (len(sub(p, c)) - r < 0.7f) g_list[nl++] = 100 + i;
+      }
+    g_nl = nl; g_use = 1;
+  }
   v3 n;
   if (h.id == -1) {
     p.y = groundH(p.x, p.z) + 0.0005f;
@@ -976,6 +991,7 @@ static v3 render(v3 ro, v3 rd) {
     else { alb = mixv(srgb(0.36f, 0.66f, 0.27f), srgb(0.55f, 0.78f, 0.33f), nz); ks = 0.02f; }
   }
   float occ = NOAO ? 1.f : calcAO(p, n);
+  g_use = 0;
   float ndl = dot(n, L);
   float dif = clampf((ndl + wrap) / (1 + wrap), 0, 1);
   float sh = NOSH ? 1.f : dif > 0.001f ? softShadow(add(p, mul(n, 0.004f + 0.0015f * t)), L, 10) : 0;
@@ -987,13 +1003,15 @@ static v3 render(v3 ro, v3 rd) {
   v3 skyc = mul(mixv(SKYH, SKYT, 0.5f), AMB);
   v3 bncc = GROUND == 1 ? V(0.3f, 0.32f, 0.36f) : (GROUND == 2 ? V(0.3f, 0.25f, 0.15f) : V(0.20f, 0.28f, 0.10f));
   bncc = mul(bncc, AMB);
-  v3 lin = add(add(mul(SUNC, dif * sh), mul(skyc, skyd * occ)), mul(bncc, bnc * occ));
-  v3 col = mulv(alb, lin);
-  col = add(col, mul(SUNC, spe * sh));
-  col = add(col, mul(skyc, fre * occ * 0.35f * (h.id < 0 ? 0.2f : 1.f)));
-  col = add(col, mul(alb, emis));
-  float fog = 1 - expf(-FOGD * t * t);
-  return mixv(col, sky, clampf(fog, 0, 0.9f));
+  v3 dir = add(mulv(alb, mul(SUNC, dif)), mul(SUNC, spe));
+  v3 amb = mulv(alb, add(mul(skyc, skyd * occ), mul(bncc, bnc * occ)));
+  amb = add(amb, mul(skyc, fre * occ * 0.35f * (h.id < 0 ? 0.2f : 1.f)));
+  amb = add(amb, mul(alb, emis));
+  float fog = clampf(1 - expf(-FOGD * t * t), 0, 0.9f);
+  g_dir = mul(dir, 1 - fog);
+  g_amb = add(mul(amb, 1 - fog), mul(sky, fog));
+  g_sh = sh; g_hp = add(p, mul(n, 0.004f + 0.0015f * t));
+  return add(g_amb, mul(g_dir, sh));
 }
 
 static float aces(float x) { return clampf((x * (2.51f * x + 0.03f)) / (x * (2.43f * x + 0.59f) + 0.14f), 0, 1); }
@@ -1092,6 +1110,95 @@ static void renderInto(float *buf, const unsigned char *mask, unsigned char *edg
     }
 }
 
+static float *CAMB, *CDIR, *CSH, *CHP, *BGT; static int *BGK;
+// store per-pixel components of the static background (center sample)
+static void cacheComponents(void) {
+#pragma omp parallel for schedule(dynamic, 2)
+  for (int j = 0; j < Ht; j++)
+    for (int i = 0; i < Wd; i++) {
+      size_t k = (size_t)j * Wd + i;
+      render(CAM, primaryRay(i + 0.5f, j + 0.5f));
+      CAMB[k * 3] = g_amb.x; CAMB[k * 3 + 1] = g_amb.y; CAMB[k * 3 + 2] = g_amb.z;
+      CDIR[k * 3] = g_dir.x; CDIR[k * 3 + 1] = g_dir.y; CDIR[k * 3 + 2] = g_dir.z;
+      CSH[k] = g_sh; CHP[k * 3] = g_hp.x; CHP[k * 3 + 1] = g_hp.y; CHP[k * 3 + 2] = g_hp.z;
+      BGK[k] = g_lastKey; BGT[k] = g_lastT;
+    }
+}
+static int rayHitsDyn(v3 ro, v3 rd, float tmax, float grow) {
+  for (int i = 0; i < NC; i++) {
+    const CDef *d = &CD[CH[i].type];
+    v3 c = add(CH[i].pos, V(0, (d->bcy + CH[i].hop) * CH[i].scale, 0));
+    float r = d->brad * CH[i].scale * grow;
+    v3 oc = sub(c, ro); float b = dot(oc, rd);
+    float d2 = dot(oc, oc) - b * b;
+    if (d2 < r * r) { float th = sqrtf(r * r - d2); if (b + th > 0 && b - th < tmax) return 1; }
+  }
+  for (int i = 0; i < NP; i++) {
+    if (!PR[i].dyn) continue;
+    v3 c = propCenter(&PR[i]); float r = propRad(&PR[i]) * PR[i].scale * grow;
+    v3 oc = sub(c, ro); float b = dot(oc, rd);
+    float d2 = dot(oc, oc) - b * b;
+    if (d2 < r * r) { float th = sqrtf(r * r - d2); if (b + th > 0 && b - th < tmax) return 1; }
+  }
+  return 0;
+}
+static void renderDynamic(float *buf, const float *bg, unsigned char *edge, long *nfull) {
+  long cnt = 0;
+#pragma omp parallel for schedule(dynamic, 2) reduction(+:cnt)
+  for (int j = 0; j < Ht; j++)
+    for (int i = 0; i < Wd; i++) {
+      size_t k = (size_t)j * Wd + i;
+      v3 rd = primaryRay(i + 0.5f, j + 0.5f);
+      v3 c;
+      if (rayHitsDyn(CAM, rd, BGT[k] + 0.5f, 1.05f)) {
+        c = render(CAM, rd); cnt++;
+        edge[k] = 2;
+        KEYB[k] = g_lastKey; TB[k] = g_lastT;
+      } else {
+        edge[k] = 0; KEYB[k] = BGK[k]; TB[k] = BGT[k];
+        v3 hp = V(CHP[k * 3], CHP[k * 3 + 1], CHP[k * 3 + 2]);
+        float dl = CDIR[k * 3] + CDIR[k * 3 + 1] + CDIR[k * 3 + 2];
+        if (BGT[k] < 1e3f && dl > 1e-4f && CSH[k] > 0.002f && rayHitsDyn(hp, L, 30.f, 1.0f)) {
+          g_onlydyn = 1; g_noground = 1;
+          float shd = softShadow(hp, L, 10);
+          g_onlydyn = 0; g_noground = 0;
+          float sh = fminf(CSH[k], shd);
+          c = V(CAMB[k * 3] + CDIR[k * 3] * sh, CAMB[k * 3 + 1] + CDIR[k * 3 + 1] * sh, CAMB[k * 3 + 2] + CDIR[k * 3 + 2] * sh);
+        } else c = V(bg[k * 3], bg[k * 3 + 1], bg[k * 3 + 2]);
+      }
+      buf[k * 3] = c.x; buf[k * 3 + 1] = c.y; buf[k * 3 + 2] = c.z;
+    }
+  *nfull = cnt;
+  // edges among freshly rendered pixels
+#pragma omp parallel for
+  for (int j = 0; j < Ht; j++)
+    for (int i = 0; i < Wd; i++) {
+      size_t k = (size_t)j * Wd + i;
+      if (edge[k] != 2) continue;
+      int e = 0;
+      const int nb[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+      for (int a = 0; a < 4; a++) {
+        int ii = i + nb[a][0], jj = j + nb[a][1];
+        if (ii < 0 || jj < 0 || ii >= Wd || jj >= Ht) continue;
+        size_t kk = (size_t)jj * Wd + ii;
+        if (KEYB[kk] != KEYB[k] || fabsf(TB[kk] - TB[k]) > 0.04f * TB[k]) { e = 1; break; }
+      }
+      edge[k] = e ? 3 : 2;
+    }
+#pragma omp parallel for schedule(dynamic, 2)
+  for (int j = 0; j < Ht; j++)
+    for (int i = 0; i < Wd; i++) {
+      size_t k = (size_t)j * Wd + i;
+      if (edge[k] != 3 || NOAA) continue;
+      const float off[3][2] = {{0.33f, 0.33f}, {-0.33f, 0.0f}, {0.0f, -0.33f}};
+      float *o = buf + k * 3;
+      v3 acc = V(o[0], o[1], o[2]);
+      for (int a = 0; a < 3; a++) acc = add(acc, render(CAM, primaryRay(i + 0.5f + off[a][0], j + 0.5f + off[a][1])));
+      acc = mul(acc, 0.25f);
+      o[0] = acc.x; o[1] = acc.y; o[2] = acc.z;
+    }
+}
+
 int main(int argc, char **argv) {
   initDefs();
   NOAA = getenv("NOAA") != 0; NOSH = getenv("NOSH") != 0; NOAO = getenv("NOAO") != 0;
@@ -1110,6 +1217,8 @@ int main(int argc, char **argv) {
   float *bg = malloc(npx * 3 * sizeof(float)), *buf = malloc(npx * 3 * sizeof(float));
   unsigned char *img = malloc(npx * 3), *mask = malloc(npx), *edge = malloc(npx);
   KEYB = malloc(npx * sizeof(int)); TB = malloc(npx * sizeof(float));
+  CAMB = malloc(npx * 3 * sizeof(float)); CDIR = malloc(npx * 3 * sizeof(float)); CSH = malloc(npx * sizeof(float));
+  CHP = malloc(npx * 3 * sizeof(float)); BGT = malloc(npx * sizeof(float)); BGK = malloc(npx * sizeof(int));
   float lastKey = -1e9f;
   int stats_full = 0, stats_part = 0; double frac = 0;
   for (int fr = f0; fr < f1; fr++) {
@@ -1121,7 +1230,16 @@ int main(int argc, char **argv) {
     if (CACHEKEY < 0 || getenv("R3D_NOCACHE")) {
       g_dyn = 1; renderInto(buf, NULL, edge); stats_full++;
     } else {
-      if (CACHEKEY != lastKey) { g_dyn = 0; renderInto(bg, NULL, edge); lastKey = CACHEKEY; }
+      if (CACHEKEY != lastKey) { g_dyn = 0; renderInto(bg, NULL, edge); cacheComponents(); lastKey = CACHEKEY; }
+      g_dyn = 1;
+      if (!getenv("R3D_RECT")) {
+        long nf = 0; renderDynamic(buf, bg, edge, &nf);
+        frac += (double)nf / npx; stats_part++;
+        toBytes(buf, img, npx * 3);
+        fwrite(img, 1, npx * 3, stdout);
+        fflush(stdout);
+        continue;
+      }
       memset(mask, 0, npx);
       for (int i = 0; i < NC; i++) {
         const CDef *d = &CD[CH[i].type];
