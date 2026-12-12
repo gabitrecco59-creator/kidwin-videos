@@ -1,3 +1,16 @@
+# Plan de publicación — kidwin-ai
+
+## Desde el 12 dic 2026: todo en 3D
+Pedido de Gabriel (12 dic, 02:21): pasar a 3D, muchos personajes distintos "hasta que alguno se haga viral",
+y además un video largo para la tele de 8 a 10 minutos, horizontal, 1 por día.
+
+- **18:00 todos los días:** Short 3D vertical (~45 s), cada día con otro protagonista y una historia con gancho en los primeros 2 s.
+- **20:00 todos los días:** video largo 16:9 de 8–10 min para la tele (3–4 historias + canción con baile + intro y cierre fijos).
+- Sin créditos de vidIQ: sin voz. Los personajes hablan con "grititos" sintetizados (sfx.voice).
+- Motor 3D propio: `produccion/3d/` (r3d.c + tl.py + sfx.py). Ver `produccion/3d/README.md`.
+- Elenco 3D: Wini, Nubi, Pipa, Avellana (ardilla), Abuelo Musgo, Chispa, Lola (conejita), Tito (ranita), Pío (pollito), Dino (dragoncito).
+- Subidas: Windsor 1/día (se renueva 05:00 ART) + vidIQ 3/día (se renueva 05:00 ART). Short por Windsor o vidIQ, largo por vidIQ.
+
 # Calendario de publicación — kidwin-ai (El Valle de Wini)
 
 Decisión del dueño del canal (6 dic 2026): **un episodio por día, publicado a las 18:00 (hora Argentina)**.
@@ -23,8 +36,13 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 9 dic | 10 | Formas en las nubes | No | Publicado (62p4rqf9mIQ) |
 | 10 dic | 11 | La ardilla que guardaba nueces (compartir) | No | Publicado (QDQKIVm0ksc) |
 | 11 dic | 12 | Charcos para saltar (lluvia, música) | No | Publicado 18:00 (pj-AmGIQ7ow) |
-| 12 dic | 13 | La fiesta de la cosecha (repaso) | No | Pendiente |
-| 13 dic | 14 | El primer copo (la nieve) | No | Pendiente |
+| 12 dic | 13 | ¿Qué hay en el huevo? (3D, nace Dino) | No | En producción |
+| 13 dic | 14 | Short 3D con otro protagonista (ideas: la pelota de Tito, Nubi y la lluvia, el primer copo) | No | Pendiente |
+
+### Videos largos 3D (20:00)
+| Fecha | Video | Estado |
+| --- | --- | --- |
+| 13 dic | Largo #1: intro + 4 cuentos + canción + cierre (~9 min) | Pendiente |
 
 ## Videos largos (16:9, para la tele)
 | Fecha | Video | Duración | Estado |
