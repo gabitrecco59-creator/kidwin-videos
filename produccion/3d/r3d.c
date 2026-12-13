@@ -95,7 +95,7 @@ static float vnoise(float x, float y) {
 // ---------------- scene data ----------------
 #define MAXC 16
 #define CF 24
-#define MAXP 48
+#define MAXP 64
 #define PF 12
 static int FMAXC = 8, FMAXP = 32;
 #define FRAME_FLOATS (26 + FMAXC * CF + FMAXP * PF)
@@ -455,7 +455,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -610,9 +610,12 @@ static H propSDF(int pi, v3 pw) {
       h = hm(h, mk(sdCap(nq, V(0.13f, 0.5f, 0), V(0.3f, 0.38f, 0), 0.03f), M_PROPGLOW, id));
     } break;
     case P_CARROT: {
-      h = hm(h, mk(sdTaper(q, V(0, 0.45f, 0), V(0, 0.0f, 0), 0.11f, 0.02f), M_PROP, id));
-      for (int k = -1; k <= 1; k++) h = hm(h, mk(sdCap(q, V(0, 0.45f, 0), V(k * 0.08f, 0.68f, 0), 0.025f), M_STEM, id));
+      v3 cq = q;
+      if (P->p2 != 0) cq = add(rotZ(sub(q, V(0, 0.2f, 0)), -P->p2), V(0, 0.2f, 0));
+      h = hm(h, mk(sdTaper(cq, V(0, 0.45f, 0), V(0, 0.0f, 0), 0.11f, 0.02f), M_PROP, id));
+      for (int k = -1; k <= 1; k++) h = hm(h, mk(sdCap(cq, V(0, 0.45f, 0), V(k * 0.08f, 0.68f, 0), 0.025f), M_STEM, id));
     } break;
+    case P_FLAKE: h = hm(h, mk(len(sub(q, V(0, 0.05f, 0))) - 0.05f, M_WHITE, id)); break;
     case P_MOON: {
       float d = len(q) - 1.0f;
       d = smax(d, -(len(sub(q, V(0.45f, 0.25f, 0.5f))) - 0.85f), 0.05f);
@@ -662,7 +665,7 @@ static void buildList(v3 ro, v3 rd, float margin, int skipSky) {
   for (int i = 0; i < NP; i++) {
     if (PR[i].dyn && !g_dyn) continue;
     if (g_onlydyn && !PR[i].dyn) continue;
-    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI)) continue;
+    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI || PR[i].type == P_FLAKE)) continue;
     v3 c; float r; objSphere(i, &c, &r); r += margin;
     v3 oc = sub(c, ro); float b = dot(oc, rd);
     float d2 = dot(oc, oc) - (b > 0 ? b * b : 0);

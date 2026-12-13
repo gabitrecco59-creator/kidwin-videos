@@ -96,14 +96,14 @@ class BallPath:
         return prop
 
 
-def splash(s, t0, x, z, n=10, col=(0.5, 0.75, 1.0), seed=1, scale=1.0):
+def splash(s, t0, x, z, n=10, col=(0.5, 0.75, 1.0), seed=1, scale=1.0, kind='drop'):
     import random
     rnd = random.Random(seed)
     for k in range(n):
         a = rnd.uniform(0, 2 * math.pi)
         sp = rnd.uniform(0.8, 1.8) * scale
         vy = rnd.uniform(2.5, 4.0) * scale
-        p = s.prop('drop', x=x, z=z, y=tl.ground_h(x, z), scale=rnd.uniform(0.8, 1.4) * scale, col=col)
+        p = s.prop(kind, x=x, z=z, y=tl.ground_h(x, z), scale=rnd.uniform(0.8, 1.4) * scale * (1.6 if kind == 'flake' else 1.0), col=col)
         p.base['visible'] = 0.0
         p.set(t0, visible=1.0)
         p.set(t0 + 0.9, visible=0.0)
