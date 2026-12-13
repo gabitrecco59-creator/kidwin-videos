@@ -39,7 +39,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 12 dic | 13 | ¿Qué hay en el huevo? (3D, nace Dino) | No | Programado 18:00 por Windsor (celMfoprAKc) |
 | 13 dic | 14 | La pelota saltarina (3D, Tito) | No | Programado 18:00 por vidIQ (zRxHFeTUYQE) |
 | 14 dic | 15 | Nubi está triste (3D, Nubi) | No | Programado 18:00 por Windsor (JOteHR7nw28) |
-| 15 dic | 16 | La zanahoria gigante (3D, Lola) | No | En render |
+| 15 dic | 16 | La zanahoria gigante (3D, Lola) | No | Programado 18:00 por vidIQ (znmsWe3xYtY) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
