@@ -40,13 +40,13 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 13 dic | 14 | La pelota saltarina (3D, Tito) | No | Programado 18:00 por vidIQ (zRxHFeTUYQE) |
 | 14 dic | 15 | Nubi está triste (3D, Nubi) | No | Programado 18:00 por Windsor (JOteHR7nw28) |
 | 15 dic | 16 | La zanahoria gigante (3D, Lola) | No | Programado 18:00 por vidIQ (znmsWe3xYtY) |
-| 16 dic | 17 | ¡Está nevando! (3D, Wini) | No | En render |
+| 16 dic | 17 | ¡Está nevando! (3D, Wini) | No | Programado 18:00 por vidIQ (0w8yGupvgXk) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
-| 16 dic | Largo #4: nuevos Las hojas de colores y Chispa enciende las estrellas + repetidos (zanahoria, ¿Quién es?, baile, cumple, carrera, noche) | En render |
+| 16 dic | Largo #4 (9:07): nuevos Las hojas de colores y Chispa enciende las estrellas + repetidos (zanahoria, ¿Quién es?, baile, cumple, carrera, noche) | Programado 20:00 por vidIQ (PlKnka5uWA8) |
 | 15 dic | Largo #3 (8:43): nuevos La zanahoria gigante y ¡Está nevando! + repetidos (pelota, baile, Nubi, globos, Dino quiere volar, noche) | Programado 20:00 por vidIQ (ETgTYisyy00) |
 | 14 dic | Largo #2 (8:29): nuevos Dino quiere volar y La gran carrera + repetidos (huevo, baile, ¿Quién es?, cumple, globos, noche) | Programado 20:00 por vidIQ (bBJaVyaqv4g) |
 
