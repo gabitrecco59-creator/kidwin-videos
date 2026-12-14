@@ -56,6 +56,19 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 Se arma con `produccion/tv/` (placas de intro/cierre en `cards.py`, `seg.sh` pasa cada episodio vertical a 1920x1080 con fondo desenfocado, `list.txt` es el orden). Capítulos en la descripción, cada uno de 10 s o más.
 Idea para más adelante: una recopilación por semana con los episodios nuevos, siempre a la noche.
 
+## Revisión semanal (14 dic)
+- Datos (Windsor, YouTube Analytics con 2-3 días de demora): ~31 vistas en total en todos los videos, 0 me gusta, 0 suscriptores.
+  En 14 días: 13 vistas desde la página del canal, 3 desde el feed de Shorts, 2 de búsqueda, 1 de un link externo.
+- Ningún video pasó las 100 vistas: la retención (44-66 %) sale de 1 a 6 vistas, no sirve para decidir.
+- Con voz vs sin voz: los 3 con voz tienen 4-5 vistas cada uno y los sin voz 0-2, pero los con voz son más viejos. No alcanza para concluir; seguimos sin voz (no hay créditos).
+- El problema hoy es que nadie encuentra los videos, no la calidad.
+
+### Cambios desde el 14 dic
+1. **Un video extra por día sin costo:** subir cada día un cuento suelto horizontal (~1 min, ya renderizado en out/st_*_h.mp4) a las 10:00, con título de búsqueda. Orden: La gran carrera, Dino quiere volar, ¡Está nevando!, ¡Sorpresa, Pío!, Buenas noches valle, La zanahoria gigante, ¿Quién es?, ¡A bailar con Wini!, ¡Contamos globos!.
+2. **Títulos con las palabras que buscan los padres al principio:** "Dibujos animados para niños", "Cuentos infantiles", "Canciones infantiles", "para dormir", y el nombre del cuento después. Ej.: "Cuento infantil en 3D: La gran carrera 🐢🐸 | Dibujos animados para niños".
+3. **Listas de reproducción** (las usa la tele para seguir reproduciendo): pedirle a Gabriel que cree en YouTube Studio "Cuentos en 3D" y "Videos largos para la tele"; después las lleno con Windsor (youtube_add_video_to_playlist).
+- Sigue pendiente de Gabriel: compartir los links en grupos de WhatsApp/Facebook y verificar el teléfono del canal (habilita miniaturas propias).
+
 ## Cómo se arma cada día (3D)
 - Cuentos listos con cámaras 16:9 y 9:16: st_huevo, st_pelota, st_nubi, st_cumple, st_noche, st_volar, st_carrera, st_escondite (este último necesita revisar cámaras).
 - Juegos/canción/fijos: st_quien, seg_baile, seg_contar, seg_io (intro y cierre; ya renderizados, se reutilizan).
