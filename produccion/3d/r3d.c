@@ -455,18 +455,27 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
     case P_MOON: return 1.6f; case P_BALLOON: return 1.7f; case P_SNOWMAN: return 1.5f; case P_BUSH: return 1.15f;
     case P_PUDDLE: return 1.6f;
+    case P_FLAKE: return 0.1f; case P_DROP: return 0.15f; case P_CONFETTI: return 0.15f; case P_LEAFP: return 0.42f;
+    case P_NOTE: return 0.55f; case P_STAR: return 0.6f; case P_HEART: return 0.65f; case P_FLOWER: return 0.3f;
+    case P_CARROT: return 0.55f;
     default: return 1.0f;
   }
 }
 static v3 propCenter(const Prop *p) {
   float yo = 0;
-  switch (p->type) { case P_TREE: yo = 2.4f; break; case P_BALLOON: yo = 1.2f; break; case P_SNOWMAN: yo = 1.0f; break; case P_HOUSE: yo = 0.9f; break; default: yo = 0.3f; }
+  switch (p->type) {
+    case P_TREE: yo = 2.4f; break; case P_BALLOON: yo = 1.2f; break; case P_SNOWMAN: yo = 1.0f; break; case P_HOUSE: yo = 0.9f; break;
+    case P_FLAKE: yo = 0.05f; break; case P_DROP: yo = 0.1f; break; case P_CONFETTI: yo = 0.1f; break; case P_LEAFP: yo = 0.05f; break;
+    case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
+    case P_CARROT: yo = 0.2f; break;
+    default: yo = 0.3f;
+  }
   return add(p->pos, V(0, yo * p->scale, 0));
 }
 static H propSDF(int pi, v3 pw) {
@@ -616,6 +625,12 @@ static H propSDF(int pi, v3 pw) {
       for (int k = -1; k <= 1; k++) h = hm(h, mk(sdCap(cq, V(0, 0.45f, 0), V(k * 0.08f, 0.68f, 0), 0.025f), M_STEM, id));
     } break;
     case P_FLAKE: h = hm(h, mk(len(sub(q, V(0, 0.05f, 0))) - 0.05f, M_WHITE, id)); break;
+    case P_LEAFP: {
+      v3 lq = rotX(rotZ(sub(q, V(0, 0.05f, 0)), P->p1), P->p1 * 0.6f + P->p2);
+      float d = sdFoot(lq, V(0.26f, 0.02f, 0.15f));
+      d = fminf(d, sdCap(lq, V(0.24f, 0, 0), V(0.36f, 0, 0), 0.015f));
+      h = hm(h, mk(d, M_PROP, id));
+    } break;
     case P_MOON: {
       float d = len(q) - 1.0f;
       d = smax(d, -(len(sub(q, V(0.45f, 0.25f, 0.5f))) - 0.85f), 0.05f);
@@ -665,7 +680,7 @@ static void buildList(v3 ro, v3 rd, float margin, int skipSky) {
   for (int i = 0; i < NP; i++) {
     if (PR[i].dyn && !g_dyn) continue;
     if (g_onlydyn && !PR[i].dyn) continue;
-    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI || PR[i].type == P_FLAKE)) continue;
+    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI || PR[i].type == P_FLAKE || PR[i].type == P_LEAFP)) continue;
     v3 c; float r; objSphere(i, &c, &r); r += margin;
     v3 oc = sub(c, ro); float b = dot(oc, rd);
     float d2 = dot(oc, oc) - (b > 0 ? b * b : 0);
