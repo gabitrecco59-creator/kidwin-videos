@@ -455,7 +455,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -463,7 +463,7 @@ static float propRad(const Prop *p) {
     case P_PUDDLE: return 1.6f;
     case P_FLAKE: return 0.1f; case P_DROP: return 0.15f; case P_CONFETTI: return 0.15f; case P_LEAFP: return 0.42f;
     case P_NOTE: return 0.55f; case P_STAR: return 0.6f; case P_HEART: return 0.65f; case P_FLOWER: return 0.3f;
-    case P_CARROT: return 0.55f;
+    case P_CARROT: return 0.55f; case P_BUBBLE: return p->p1 > 0.5f ? 1.1f : 0.3f;
     default: return 1.0f;
   }
 }
@@ -473,7 +473,7 @@ static v3 propCenter(const Prop *p) {
     case P_TREE: yo = 2.4f; break; case P_BALLOON: yo = 1.2f; break; case P_SNOWMAN: yo = 1.0f; break; case P_HOUSE: yo = 0.9f; break;
     case P_FLAKE: yo = 0.05f; break; case P_DROP: yo = 0.1f; break; case P_CONFETTI: yo = 0.1f; break; case P_LEAFP: yo = 0.05f; break;
     case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
-    case P_CARROT: yo = 0.2f; break;
+    case P_CARROT: yo = 0.2f; break; case P_BUBBLE: yo = p->p1 > 0.5f ? 1.0f : 0.25f; break;
     default: yo = 0.3f;
   }
   return add(p->pos, V(0, yo * p->scale, 0));
@@ -625,6 +625,14 @@ static H propSDF(int pi, v3 pw) {
       for (int k = -1; k <= 1; k++) h = hm(h, mk(sdCap(cq, V(0, 0.45f, 0), V(k * 0.08f, 0.68f, 0), 0.025f), M_STEM, id));
     } break;
     case P_FLAKE: h = hm(h, mk(len(sub(q, V(0, 0.05f, 0))) - 0.05f, M_WHITE, id)); break;
+    case P_BUBBLE:
+      if (P->p1 > 0.5f) {   // big see-through bubble: a shiny rim facing the camera + a glint
+        v3 bq = sub(q, V(0, 1.0f, 0));
+        h = hm(h, mk(sdTorus(bq, 1.0f, 0.028f), M_WING, id));
+        h = hm(h, mk(sdTorus(bq, 0.93f, 0.012f), M_WING, id));
+        h = hm(h, mk(len(sub(bq, V(-0.45f, 0.5f, 0.2f))) - 0.09f, M_WING, id));
+      } else h = hm(h, mk(len(sub(q, V(0, 0.25f, 0))) - 0.25f, M_WING, id));
+      break;
     case P_LEAFP: {
       v3 lq = rotX(rotZ(sub(q, V(0, 0.05f, 0)), P->p1), P->p1 * 0.6f + P->p2);
       float d = sdFoot(lq, V(0.26f, 0.02f, 0.15f));
@@ -680,7 +688,7 @@ static void buildList(v3 ro, v3 rd, float margin, int skipSky) {
   for (int i = 0; i < NP; i++) {
     if (PR[i].dyn && !g_dyn) continue;
     if (g_onlydyn && !PR[i].dyn) continue;
-    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI || PR[i].type == P_FLAKE || PR[i].type == P_LEAFP)) continue;
+    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI || PR[i].type == P_FLAKE || PR[i].type == P_LEAFP || PR[i].type == P_BUBBLE)) continue;
     v3 c; float r; objSphere(i, &c, &r); r += margin;
     v3 oc = sub(c, ro); float b = dot(oc, rd);
     float d2 = dot(oc, oc) - (b > 0 ? b * b : 0);
@@ -951,6 +959,12 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
     }
     case M_CLOUD: *ks = 0; *wrap = 0.6f; return mixv(srgb(1, 1, 1), srgb(0.6f, 0.64f, 0.72f), P->p1);
     case M_WATER: *ks = 1.0f; *shin = 200; return srgb(0.45f, 0.65f, 0.9f);
+    case M_WING: {
+      // soap bubble: pale with a rainbow tint around the rim
+      float a = atan2f(q.y - 0.25f, q.x) + q.z * 3.f;
+      *ks = 1.0f; *shin = 160; *emis = 0.35f; *wrap = 0.4f;
+      return mixv(srgb(0.85f, 0.93f, 1.0f), srgb(0.5f + 0.5f * sinf(a * 2.f), 0.5f + 0.5f * sinf(a * 2.f + 2.1f), 0.5f + 0.5f * sinf(a * 2.f + 4.2f)), 0.35f);
+    }
     case M_RAINBOW: {
       float r = sqrtf(q.x * q.x + q.y * q.y);
       int k = (int)clampf(floorf((4.31f - r) / 0.22f), 0, 5);
