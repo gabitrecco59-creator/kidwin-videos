@@ -42,6 +42,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 15 dic | 16 | La zanahoria gigante (3D, Lola) | No | Programado 18:00 por vidIQ (znmsWe3xYtY) |
 | 16 dic | 17 | ¡Está nevando! (3D, Wini) | No | Programado 18:00 por vidIQ (0w8yGupvgXk) |
 | 17 dic | 18 | Las hojas de colores (3D, Pipa) | No | Programado 18:00 por vidIQ (HCAzCHUsmXU) |
+| 18 dic | 19 | Chispa enciende las estrellas (3D, Chispa, contar 1-10) | No | Programado 18:00 por vidIQ (Uh4kd41I5SA) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
@@ -68,13 +69,15 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 - El problema hoy es que nadie encuentra los videos, no la calidad.
 
 ### Cambios desde el 14 dic
-1. **Un video extra por día sin costo:** subir cada día (en la tanda de las 13:00) un cuento suelto horizontal (~1 min, ya renderizado en out/st_*_h.mp4), público, con título de búsqueda. Subidos: La gran carrera (14 dic, cd2QRxCEiXc), Dino quiere volar (15 dic, x-4qyyfC-mc). Orden: La gran carrera, Dino quiere volar, ¡Está nevando!, ¡Sorpresa, Pío!, Buenas noches valle, La zanahoria gigante, ¿Quién es?, ¡A bailar con Wini!, ¡Contamos globos!.
+1. **Un video extra por día sin costo:** subir cada día (en la tanda de las 13:00) un cuento suelto horizontal (~1 min, ya renderizado en out/st_*_h.mp4), público, con título de búsqueda. Subidos: La gran carrera (14 dic, cd2QRxCEiXc), Dino quiere volar (15 dic, x-4qyyfC-mc), ¡Está nevando! (16 dic, nG7QFL0nO1s). Orden: La gran carrera, Dino quiere volar, ¡Está nevando!, ¡Sorpresa, Pío!, Buenas noches valle, La zanahoria gigante, ¿Quién es?, ¡A bailar con Wini!, ¡Contamos globos!.
 2. **Títulos con las palabras que buscan los padres al principio:** "Dibujos animados para niños", "Cuentos infantiles", "Canciones infantiles", "para dormir", y el nombre del cuento después. Ej.: "Cuento infantil en 3D: La gran carrera 🐢🐸 | Dibujos animados para niños".
 3. **Listas de reproducción** (las usa la tele para seguir reproduciendo): pedirle a Gabriel que cree en YouTube Studio "Cuentos en 3D" y "Videos largos para la tele"; después las lleno con Windsor (youtube_add_video_to_playlist).
 - Sigue pendiente de Gabriel: compartir los links en grupos de WhatsApp/Facebook y verificar el teléfono del canal (habilita miniaturas propias).
 
 ## Cómo se arma cada día (3D)
 - Cuentos listos con cámaras 16:9 y 9:16: st_huevo, st_pelota, st_nubi, st_cumple, st_noche, st_volar, st_carrera, st_escondite (este último necesita revisar cámaras).
+- Nuevos (16 dic): st_siesta (¡Shh! El Abuelo duerme, protagonista Abuelo Musgo) y st_nueces (Avellana cuenta nueces, contar 1-5 y compartir). Arreglada la cola de Avellana en r3d.c (estaba separada del cuerpo).
+- Próximos protagonistas que faltan como Short: Abuelo Musgo (st_siesta), Avellana (st_nueces), Tito (st_burbujas), Wini+todos (st_tren).
 - Juegos/canción/fijos: st_quien, seg_baile, seg_contar, seg_io (intro y cierre; ya renderizados, se reutilizan).
 - Short del día: `python3 produce.py seg <cuento> v 24` (~1 h de render). Largo: `python3 produce.py long largoNN seg_io_intro ... seg_io_outro` (los segmentos ya hechos se reutilizan; cada cuento nuevo ~10-15 min de render a 12 cuadros/s).
 - Revisar siempre unas imágenes sueltas antes del render completo.

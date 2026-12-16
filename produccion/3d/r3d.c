@@ -325,7 +325,7 @@ static H charSDF(int ci, v3 p) {
       h = hm(h, mk(len(sub(q, V(0, 1.69f, 0.61f))) - 0.055f, M_DARK, ci));
       float sw = c->ex1;
       v3 tq = rotY(sub(q, V(0, 0, -0.5f)), sw * 0.4f);
-      tq = add(tq, V(0, 0, 0.5f));
+      tq = sub(tq, V(0, 0, 0.5f));
       float t = len(sub(tq, V(0, 0.5f, -0.62f))) - 0.3f;
       t = smin(t, len(sub(tq, V(0, 0.92f, -0.98f))) - 0.38f, 0.28f);
       t = smin(t, len(sub(tq, V(0, 1.48f, -1.08f))) - 0.42f, 0.28f);
