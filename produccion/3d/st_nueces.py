@@ -187,6 +187,31 @@ def build(aspect='h'):
         f.dance(give[-1] + 3.6, DUR, bpm=116, style=j % 3)
     ave.dance(give[-1] + 3.6, DUR, bpm=116, style=1)
 
+    if aspect == 'v':
+        sh = []
+
+        def c(t, pos, tgt, fov):
+            sh.append((t, 'cut', (pos, tgt, fov), (pos, tgt, fov)))
+        c(0.0, (-0.9, 1.4, 5.0), (-1.1, 1.3, -0.4), 66)
+        PILE_SHOT = ((PILE[0] - 0.25, 1.15, PILE[1] + 4.4), (PILE[0] - 0.25, 0.95, PILE[1] + 0.2), 62)
+        for k in range(N):
+            gx, gz = NUT_GROUND[k]
+            t = T0 + k * STEP
+            c(T0 - 0.3 if k == 0 else t + 0.6, (gx + 0.2, 1.15, gz + 4.2), (gx + 0.2, 0.95, gz), 62)
+            c(t + 2.9, *PILE_SHOT)
+        WIDE = ((0.7, 1.5, 7.4), (0.7, 1.0, 0.4), 70)
+        c(GIVE0 - 1.6, *WIDE)
+        for j in range(4):
+            sx = SPOT_L[0] if FRIENDS[j][1] < PILE[0] else SPOT_R[0]
+            cx = (HX + sx) * 0.5
+            tc = give[j] - 1.3 if j < 3 else give[j] - 1.0
+            c(tc, (cx, 1.15, 5.2), (cx, 0.95, 0.9), 62)
+            if j == 2:
+                c(give[j] + 2.4, *WIDE)
+        c(give[-1] + 1.8, (HX, 1.15, HZ + 3.6), (HX, 1.0, HZ), 62)
+        c(give[-1] + 3.4, *WIDE)
+        V.cams(s, aspect, sh)
+        return s
     V.cams(s, aspect, [
         (0.0, 'cut', ((-0.5, 1.8, 5.2), (-1.0, 1.3, -0.6), 48), ((-0.6, 1.9, 6.6), (-1.0, 1.6, -0.6), 64)),
         (T0 - 0.3, 'cut', ((-0.4, 1.9, 6.4), (-0.4, 0.8, 0.2), 46), ((-0.4, 2.1, 8.2), (-0.4, 1.0, 0.2), 66)),

@@ -119,7 +119,7 @@ def seg(module, aspect='h', fps=12, title=True):
         pngs.append((0.15, 3.0, text_png(base + '_hook.png', m.HOOK, W, H, int(H * 0.15), big)))
         if hasattr(m, 'END'):
             pngs.append((dur - 3.4, dur - 0.1, text_png(base + '_end.png', [m.END], W, H, int(H * 0.15), big)))
-        ovs = []
+        ovs = [o for o in ovs if o[2] and len(o[2]) == 2 and o[2][0].isdigit()]
     elif title and not ovs and module not in ('seg_io_intro', 'seg_io_outro'):
         pngs.append((0.4, 3.4, text_png(base + '_title.png', [name], W, H, int(H * 0.17), big)))
     for k, (t0, t1, lines) in enumerate(ovs):
