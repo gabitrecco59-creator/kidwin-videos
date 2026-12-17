@@ -63,6 +63,12 @@ static float sdBox(v3 p, v3 b, float r) {
   v3 a = V(fabsf(p.x) - b.x, fabsf(p.y) - b.y, fabsf(p.z) - b.z);
   return len(V(fmaxf(a.x, 0), fmaxf(a.y, 0), fmaxf(a.z, 0))) + fminf(fmaxf(a.x, fmaxf(a.y, a.z)), 0) - r;
 }
+static float sdCylY(v3 p, float r, float y0, float y1) {
+  float dx = sqrtf(p.x * p.x + p.z * p.z) - r;
+  float dy = fabsf(p.y - (y0 + y1) * 0.5f) - (y1 - y0) * 0.5f;
+  float ox = fmaxf(dx, 0), oy = fmaxf(dy, 0);
+  return fminf(fmaxf(dx, dy), 0.0f) + sqrtf(ox * ox + oy * oy);
+}
 static float sdTorus(v3 p, float R, float r) { float q = sqrtf(p.x * p.x + p.y * p.y) - R; return sqrtf(q * q + p.z * p.z) - r; }
 static float sdStar5(float px, float py, float r, float rf) {
   const float k1x = 0.809016994375f, k1y = -0.587785252292f;
@@ -455,7 +461,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -463,6 +469,7 @@ static float propRad(const Prop *p) {
     case P_PUDDLE: return 1.6f;
     case P_FLAKE: return 0.1f; case P_DROP: return 0.15f; case P_CONFETTI: return 0.15f; case P_LEAFP: return 0.42f;
     case P_NOTE: return 0.55f; case P_STAR: return 0.6f; case P_HEART: return 0.65f; case P_FLOWER: return 0.3f;
+    case P_WAVE: return 1.75f;
     case P_CARROT: return 0.55f; case P_BUBBLE: return p->p1 > 0.5f ? 1.1f : 0.3f;
     default: return 1.0f;
   }
@@ -625,6 +632,26 @@ static H propSDF(int pi, v3 pw) {
       for (int k = -1; k <= 1; k++) h = hm(h, mk(sdCap(cq, V(0, 0.45f, 0), V(k * 0.08f, 0.68f, 0), 0.025f), M_STEM, id));
     } break;
     case P_FLAKE: h = hm(h, mk(len(sub(q, V(0, 0.05f, 0))) - 0.05f, M_WHITE, id)); break;
+    case P_WAVE: {
+      h = hm(h, mk(sdEll(sub(q, V(0, 0.2f, 0)), V(1.5f, 0.75f, 0.6f)), M_WATER, id));
+      h = hm(h, mk(sdEll(sub(q, V(0, 0.82f, 0.2f)), V(1.3f, 0.16f, 0.3f)), M_WHITE, id));
+    } break;
+    case P_CASTLE: {
+      float d = sdCylY(q, 0.55f, 0.0f, 0.3f) - 0.02f;
+      d = fminf(d, sdCylY(q, 0.38f, 0.0f, 0.58f) - 0.015f);
+      d = fminf(d, sdCylY(q, 0.22f, 0.0f, 0.84f) - 0.01f);
+      for (int k = 0; k < 6; k++) {
+        float a = k * 1.0472f;
+        d = fminf(d, sdBox(sub(q, V(cosf(a) * 0.17f, 0.9f, sinf(a) * 0.17f)), V(0.045f, 0.06f, 0.045f), 0.008f));
+      }
+      for (int sg = -1; sg <= 1; sg += 2) {
+        v3 tq = sub(q, V(sg * 0.47f, 0, 0.12f));
+        d = fminf(d, sdCylY(tq, 0.1f, 0.0f, 0.5f) - 0.01f);
+        h = hm(h, mk(sdTaper(tq, V(0, 0.5f, 0), V(0, 0.72f, 0), 0.13f, 0.015f), M_PROP2, id));
+      }
+      d = fmaxf(d, -sdBox(sub(q, V(0, 0.12f, 0.55f)), V(0.09f, 0.14f, 0.12f), 0.03f));
+      h = hm(h, mk(d, M_PROP, id));
+    } break;
     case P_BUBBLE:
       if (P->p1 > 0.5f) {   // big see-through bubble: a shiny rim facing the camera + a glint
         v3 bq = sub(q, V(0, 1.0f, 0));
@@ -921,7 +948,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
         case P_BALLOON: *ks = 0.7f; *shin = 90; return col;
         case P_GIFT: *ks = 0.3f; return col;
         case P_HOUSE: *ks = 0.3f; return srgb(1.0f, 0.60f, 0.18f);
-        case P_ROCK: return mixv(srgb(0.6f, 0.6f, 0.62f), srgb(0.72f, 0.72f, 0.7f), vnoise(q.x * 5, q.y * 5));
+        case P_ROCK: if (P->p1 > 0.5f) return col; return mixv(srgb(0.6f, 0.6f, 0.62f), srgb(0.72f, 0.72f, 0.7f), vnoise(q.x * 5, q.y * 5));
         case P_MUSHROOM: { float dots = vnoise(q.x * 14.f + 5, q.z * 14.f); return dots > 0.68f ? srgb(1, 1, 1) : col; }
         case P_CAKE: return col;
         case P_NUT: return srgb(0.75f, 0.5f, 0.28f);
@@ -932,6 +959,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
       if (P->type == P_FLOWER) return srgb(1.0f, 0.85f, 0.25f);
       if (P->type == P_SNOWMAN) return srgb(1.0f, 0.5f, 0.1f);
       if (P->type == P_CAKE) return srgb(0.6f, 0.8f, 1.0f);
+      if (P->type == P_CASTLE) return srgb(0.95f, 0.45f, 0.4f);
       return srgb(1.0f, 0.95f, 0.5f);
     case M_PROPGLOW:
       *ks = 0.5f; *shin = 60;
