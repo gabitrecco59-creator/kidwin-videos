@@ -43,11 +43,13 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 16 dic | 17 | ¡Está nevando! (3D, Wini) | No | Programado 18:00 por vidIQ (0w8yGupvgXk) |
 | 17 dic | 18 | Las hojas de colores (3D, Pipa) | No | Programado 18:00 por vidIQ (HCAzCHUsmXU) |
 | 18 dic | 19 | Chispa enciende las estrellas (3D, Chispa, contar 1-10) | No | Programado 18:00 por vidIQ (Uh4kd41I5SA) |
+| 19 dic | 20 | Avellana cuenta nueces (3D, Avellana, contar 1-5 y compartir) | No | Programado 18:00 por vidIQ (1TlmWcDu1ts) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
+| 19 dic | Largo #7 (8:46): nuevos El castillo de arena y ¡A saltar en los charcos! + repetidos (nieve, hojas, cumple, Nubi, tren, zanahoria) | Programado 20:00 por vidIQ (uvl8HtrOm84) |
 | 18 dic | Largo #6 (8:52): nuevos Avellana cuenta nueces y ¡Shh! El Abuelo duerme + repetidos (pelota, estrellas, Dino quiere volar, ¿Quién es?, carrera, noche) | Programado 20:00 por vidIQ (pT6swDLygBc) |
 | 17 dic | Largo #5 (8:29): nuevos El tren de los amigos y Las burbujas de Tito + repetidos (huevo, Nubi, baile, globos, zanahoria, noche) | Programado 20:00 por vidIQ (upooKgMxJzI) |
 | 16 dic | Largo #4 (9:07): nuevos Las hojas de colores y Chispa enciende las estrellas + repetidos (zanahoria, ¿Quién es?, baile, cumple, carrera, noche) | Programado 20:00 por vidIQ (PlKnka5uWA8) |
@@ -70,7 +72,7 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 - El problema hoy es que nadie encuentra los videos, no la calidad.
 
 ### Cambios desde el 14 dic
-1. **Un video extra por día sin costo:** subir cada día (en la tanda de las 13:00) un cuento suelto horizontal (~1 min, ya renderizado en out/st_*_h.mp4), público, con título de búsqueda. Subidos: La gran carrera (14 dic, cd2QRxCEiXc), Dino quiere volar (15 dic, x-4qyyfC-mc), ¡Está nevando! (16 dic, nG7QFL0nO1s). Siguiente: ¡Sorpresa, Pío!. Orden: La gran carrera, Dino quiere volar, ¡Está nevando!, ¡Sorpresa, Pío!, Buenas noches valle, La zanahoria gigante, ¿Quién es?, ¡A bailar con Wini!, ¡Contamos globos!.
+1. **Un video extra por día sin costo:** subir cada día (en la tanda de las 13:00) un cuento suelto horizontal (~1 min, ya renderizado en out/st_*_h.mp4), público, con título de búsqueda. Subidos: La gran carrera (14 dic, cd2QRxCEiXc), Dino quiere volar (15 dic, x-4qyyfC-mc), ¡Está nevando! (16 dic, nG7QFL0nO1s), ¡Sorpresa, Pío! (17 dic, CBhXxb24WZA). Siguiente: Buenas noches valle. Orden: La gran carrera, Dino quiere volar, ¡Está nevando!, ¡Sorpresa, Pío!, Buenas noches valle, La zanahoria gigante, ¿Quién es?, ¡A bailar con Wini!, ¡Contamos globos!.
 2. **Títulos con las palabras que buscan los padres al principio:** "Dibujos animados para niños", "Cuentos infantiles", "Canciones infantiles", "para dormir", y el nombre del cuento después. Ej.: "Cuento infantil en 3D: La gran carrera 🐢🐸 | Dibujos animados para niños".
 3. **Listas de reproducción** (las usa la tele para seguir reproduciendo): pedirle a Gabriel que cree en YouTube Studio "Cuentos en 3D" y "Videos largos para la tele"; después las lleno con Windsor (youtube_add_video_to_playlist).
 - Sigue pendiente de Gabriel: compartir los links en grupos de WhatsApp/Facebook y verificar el teléfono del canal (habilita miniaturas propias).
@@ -78,7 +80,8 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 ## Cómo se arma cada día (3D)
 - Cuentos listos con cámaras 16:9 y 9:16: st_huevo, st_pelota, st_nubi, st_cumple, st_noche, st_volar, st_carrera, st_escondite (este último necesita revisar cámaras).
 - Nuevos (16 dic): st_siesta (¡Shh! El Abuelo duerme, protagonista Abuelo Musgo) y st_nueces (Avellana cuenta nueces, contar 1-5 y compartir). Arreglada la cola de Avellana en r3d.c (estaba separada del cuerpo).
-- Próximos protagonistas que faltan como Short: Abuelo Musgo (st_siesta), Avellana (st_nueces), Tito (st_burbujas), Wini+todos (st_tren).
+- Nuevos (17 dic): st_playa (El castillo de arena, Lola; env beach con mar) y st_charcos (¡A saltar en los charcos!, Tito; lluvia y arcoíris). Props nuevos en r3d.c: 'castle' (castillo de arena) y 'wave' (ola); 'rock' con p1=1 usa el color dado. produce.py ahora muestra los números (1, 2, 3...) también en los Shorts.
+- Próximos protagonistas que faltan como Short: Abuelo Musgo (st_siesta), Tito (st_charcos), Lola en la playa (st_playa), Wini+todos (st_tren). Los Shorts tardan ~60 min: revisar cámaras 9:16 con imágenes sueltas antes (planos más cerrados que en 16:9).
 - Juegos/canción/fijos: st_quien, seg_baile, seg_contar, seg_io (intro y cierre; ya renderizados, se reutilizan).
 - Short del día: `python3 produce.py seg <cuento> v 24` (~1 h de render). Largo: `python3 produce.py long largoNN seg_io_intro ... seg_io_outro` (los segmentos ya hechos se reutilizan; cada cuento nuevo ~10-15 min de render a 12 cuadros/s).
 - Revisar siempre unas imágenes sueltas antes del render completo.
@@ -86,3 +89,4 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 ## Notas de producción
 - `chars.py` tiene a Wini, el Abuelo Musgo y la bufanda como funciones reutilizables; usarlo en los episodios nuevos.
 - Revisión de estadísticas: lunes 14 dic (Windsor, gratis). Al 7 dic: 1–3 vistas por video, 0 suscriptores (demasiado pronto).
+- vidIQ a veces tarda ~20-25 min en pasar de 'submitted' a 'completed': esperar y volver a mirar, no volver a subir.
