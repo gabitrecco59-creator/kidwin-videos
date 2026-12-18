@@ -50,6 +50,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | Fecha | Video | Estado |
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
+| 20 dic | Largo #8 (8:32): nuevos Wini y la luna y ¡A las escondidas! (rehecho) + repetidos (burbujas, pelota, huevo, carrera, ¿Quién es?, siesta) | Programado 20:00 por vidIQ (mqr3Wn1s14w) |
 | 19 dic | Largo #7 (8:46): nuevos El castillo de arena y ¡A saltar en los charcos! + repetidos (nieve, hojas, cumple, Nubi, tren, zanahoria) | Programado 20:00 por vidIQ (uvl8HtrOm84) |
 | 18 dic | Largo #6 (8:52): nuevos Avellana cuenta nueces y ¡Shh! El Abuelo duerme + repetidos (pelota, estrellas, Dino quiere volar, ¿Quién es?, carrera, noche) | Programado 20:00 por vidIQ (pT6swDLygBc) |
 | 17 dic | Largo #5 (8:29): nuevos El tren de los amigos y Las burbujas de Tito + repetidos (huevo, Nubi, baile, globos, zanahoria, noche) | Programado 20:00 por vidIQ (upooKgMxJzI) |
