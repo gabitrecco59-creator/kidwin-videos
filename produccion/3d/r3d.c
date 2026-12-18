@@ -461,7 +461,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -470,6 +470,7 @@ static float propRad(const Prop *p) {
     case P_FLAKE: return 0.1f; case P_DROP: return 0.15f; case P_CONFETTI: return 0.15f; case P_LEAFP: return 0.42f;
     case P_NOTE: return 0.55f; case P_STAR: return 0.6f; case P_HEART: return 0.65f; case P_FLOWER: return 0.3f;
     case P_WAVE: return 1.75f;
+    case P_MOONREF: return 0.6f;
     case P_CARROT: return 0.55f; case P_BUBBLE: return p->p1 > 0.5f ? 1.1f : 0.3f;
     default: return 1.0f;
   }
@@ -632,6 +633,11 @@ static H propSDF(int pi, v3 pw) {
       for (int k = -1; k <= 1; k++) h = hm(h, mk(sdCap(cq, V(0, 0.45f, 0), V(k * 0.08f, 0.68f, 0), 0.025f), M_STEM, id));
     } break;
     case P_FLAKE: h = hm(h, mk(len(sub(q, V(0, 0.05f, 0))) - 0.05f, M_WHITE, id)); break;
+    case P_MOONREF: {
+      float d = sdEll(sub(q, V(0, 0.015f, 0)), V(0.5f, 0.015f, 0.42f));
+      d = smax(d, -sdEll(sub(q, V(0.22f, 0.015f, -0.12f)), V(0.43f, 0.05f, 0.37f)), 0.03f);
+      h = hm(h, mk(d, M_PROPGLOW, id));
+    } break;
     case P_WAVE: {
       h = hm(h, mk(sdEll(sub(q, V(0, 0.2f, 0)), V(1.5f, 0.75f, 0.6f)), M_WATER, id));
       h = hm(h, mk(sdEll(sub(q, V(0, 0.82f, 0.2f)), V(1.3f, 0.16f, 0.3f)), M_WHITE, id));
@@ -715,7 +721,7 @@ static void buildList(v3 ro, v3 rd, float margin, int skipSky) {
   for (int i = 0; i < NP; i++) {
     if (PR[i].dyn && !g_dyn) continue;
     if (g_onlydyn && !PR[i].dyn) continue;
-    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI || PR[i].type == P_FLAKE || PR[i].type == P_LEAFP || PR[i].type == P_BUBBLE)) continue;
+    if (skipSky && (PR[i].type == P_CLOUD || PR[i].type == P_MOON || PR[i].type == P_FLOWER || PR[i].type == P_NOTE || PR[i].type == P_RAINBOW || PR[i].type == P_DROP || PR[i].type == P_CONFETTI || PR[i].type == P_FLAKE || PR[i].type == P_LEAFP || PR[i].type == P_BUBBLE || PR[i].type == P_MOONREF)) continue;
     v3 c; float r; objSphere(i, &c, &r); r += margin;
     v3 oc = sub(c, ro); float b = dot(oc, rd);
     float d2 = dot(oc, oc) - (b > 0 ? b * b : 0);
@@ -964,6 +970,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
     case M_PROPGLOW:
       *ks = 0.5f; *shin = 60;
       if (P->type == P_MOON) { *emis = 1.6f; return srgb(1.0f, 0.95f, 0.75f); }
+      if (P->type == P_MOONREF) { *emis = 1.3f; return srgb(1.0f, 0.95f, 0.7f); }
       if (P->type == P_HOUSE) { *emis = 0.8f; return srgb(1.0f, 0.9f, 0.5f); }
       if (P->type == P_CAKE) { *emis = 2.0f; return srgb(1.0f, 0.75f, 0.3f); }
       if (P->type == P_CONFETTI) { *emis = 0.25f; return col; }

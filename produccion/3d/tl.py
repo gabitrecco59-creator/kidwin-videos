@@ -22,7 +22,7 @@ ARMS = {'wini': (55, -33), 'nubi': (-20, -20), 'avellana': (-50, -50), 'lola': (
 PROPS = {'egg': 0, 'ball': 1, 'apple': 2, 'balloon': 3, 'gift': 4, 'star': 5, 'house': 6, 'tree': 7,
          'cloud': 8, 'flower': 9, 'rock': 10, 'mushroom': 11, 'puddle': 12, 'rainbow': 13, 'cake': 14,
          'nut': 15, 'bush': 16, 'note': 17, 'carrot': 18, 'moon': 19, 'snowman': 20, 'heart': 21,
-         'drop': 22, 'confetti': 23, 'flake': 24, 'leaf': 25, 'bubble': 26, 'castle': 27, 'wave': 28}
+         'drop': 22, 'confetti': 23, 'flake': 24, 'leaf': 25, 'bubble': 26, 'castle': 27, 'wave': 28, 'moonref': 29}
 
 ENVS = {
     'day': dict(sun=(-0.55, 0.85, 0.65), skyt=(0.22, 0.52, 0.95), skyh=(0.72, 0.87, 0.99),
@@ -302,7 +302,7 @@ class Actor:
             wob += 0.13 * math.sin(v * 17) * math.exp(-v * 4.5)
         air = acc.get('air', 0.0)
         hop = acc.get('hop', 0.0) + s['fly'] + self.bob * math.sin(t * 2.0 + self.seed) + s['y']
-        rec = dict(type=self.type, x=s['x'], z=s['z'], rot=s['rot'] + acc.get('rotadd', 0.0), scale=s['scale'],
+        rec = dict(type=self.type, x=s['x'] + acc.get('dx', 0.0), z=s['z'] + acc.get('dz', 0.0), rot=s['rot'] + acc.get('rotadd', 0.0), scale=s['scale'],
                    hop=hop, sy=max(0.5, s['sy'] + acc.get('sy', 0.0)),
                    armL=s['armL'] + acc.get('armL', 0.0) + 40 * air, armR=s['armR'] + acc.get('armR', 0.0) + 40 * air,
                    blink=blink, mouth=min(1.0, max(0.0, s['mouth'] + acc.get('mouth', 0.0))),
