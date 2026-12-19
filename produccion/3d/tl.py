@@ -22,7 +22,7 @@ ARMS = {'wini': (55, -33), 'nubi': (-20, -20), 'avellana': (-50, -50), 'lola': (
 PROPS = {'egg': 0, 'ball': 1, 'apple': 2, 'balloon': 3, 'gift': 4, 'star': 5, 'house': 6, 'tree': 7,
          'cloud': 8, 'flower': 9, 'rock': 10, 'mushroom': 11, 'puddle': 12, 'rainbow': 13, 'cake': 14,
          'nut': 15, 'bush': 16, 'note': 17, 'carrot': 18, 'moon': 19, 'snowman': 20, 'heart': 21,
-         'drop': 22, 'confetti': 23, 'flake': 24, 'leaf': 25, 'bubble': 26, 'castle': 27, 'wave': 28, 'moonref': 29}
+         'drop': 22, 'confetti': 23, 'flake': 24, 'leaf': 25, 'bubble': 26, 'castle': 27, 'wave': 28, 'moonref': 29, 'kite': 30, 'dot': 31}
 
 ENVS = {
     'day': dict(sun=(-0.55, 0.85, 0.65), skyt=(0.22, 0.52, 0.95), skyh=(0.72, 0.87, 0.99),

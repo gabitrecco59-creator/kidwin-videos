@@ -93,3 +93,12 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 - `chars.py` tiene a Wini, el Abuelo Musgo y la bufanda como funciones reutilizables; usarlo en los episodios nuevos.
 - Revisión de estadísticas: lunes 14 dic (Windsor, gratis). Al 7 dic: 1–3 vistas por video, 0 suscriptores (demasiado pronto).
 - vidIQ a veces tarda ~20-25 min en pasar de 'submitted' a 'completed': esperar y volver a mirar, no volver a subir.
+
+
+## Revisión semanal (19 dic)
+- Vistas por día subiendo: 1-7 hasta el 10 dic, 11, 11 y 17 el 14-16 dic (Analytics tiene 2-3 días de atraso).
+- Fuentes últimos 7 días: videos relacionados 38, canal 5, búsqueda 4, suscripciones 1, enlace externo 1. YouTube empezó a recomendar los videos al lado de otros.
+- Lo que más vio la gente: largo #3 (zanahoria + nieve) 19, cuento suelto ¡Sorpresa, Pío! 18 (en 2 días), cuento suelto La gran carrera 14, largo #5 9. Los Shorts 3D: 0 o 1 vista cada uno.
+- Retención baja (5-11% del video): con videos de 8 min la gente se va a los ~30 s. La intro de 16 s no ayuda.
+- 0 suscriptores, 0 me gusta todavía.
+- Cambios: (1) desde el largo #9 sin intro, arranca directo con el cuento nuevo; (2) seguir con un cuento suelto 16:9 por día, que es lo que mejor anda; (3) los Shorts se siguen haciendo porque lo pidió Gabriel, pero hay que avisarle que no están trayendo vistas.
