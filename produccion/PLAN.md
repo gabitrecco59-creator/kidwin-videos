@@ -52,7 +52,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | Fecha | Video | Estado |
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
-| 22 dic | Largo #10 (8:32, sin intro): nuevos La Navidad del valle y El picnic de Lola + repetidos (nieve, cumple, tren, luna, escondidas, noche) | Programado 20:00 por vidIQ (postId 7f0b6a92-568c-4e42-b027-d7e7301c4b8d) |
+| 22 dic | Largo #10 (8:32, sin intro): nuevos La Navidad del valle y El picnic de Lola + repetidos (nieve, cumple, tren, luna, escondidas, noche) | Programado 20:00 por vidIQ (r_wJGz16aQU) |
 | 21 dic | Largo #9 (8:34, sin intro): nuevos El barrilete de Pío y Las flores de Pipa + repetidos (playa, charcos, nueces, estrellas, Dino quiere volar, noche) | Programado 20:00 por vidIQ (p5-ncbIVPkU) |
 | 20 dic | Largo #8 (8:32): nuevos Wini y la luna y ¡A las escondidas! (rehecho) + repetidos (burbujas, pelota, huevo, carrera, ¿Quién es?, siesta) | Programado 20:00 por vidIQ (mqr3Wn1s14w) |
 | 19 dic | Largo #7 (8:46): nuevos El castillo de arena y ¡A saltar en los charcos! + repetidos (nieve, hojas, cumple, Nubi, tren, zanahoria) | Programado 20:00 por vidIQ (uvl8HtrOm84) |
