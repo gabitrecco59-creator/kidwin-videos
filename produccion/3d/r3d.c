@@ -461,7 +461,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT, P_PINE, P_BLANKET };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -472,6 +472,7 @@ static float propRad(const Prop *p) {
     case P_WAVE: return 1.75f;
     case P_MOONREF: return 0.6f;
     case P_KITE: return 1.05f; case P_DOT: return 0.05f;
+    case P_PINE: return 1.75f; case P_BLANKET: return 0.95f;
     case P_CARROT: return 0.55f; case P_BUBBLE: return p->p1 > 0.5f ? 1.1f : 0.3f;
     default: return 1.0f;
   }
@@ -481,7 +482,7 @@ static v3 propCenter(const Prop *p) {
   switch (p->type) {
     case P_TREE: yo = 2.4f; break; case P_BALLOON: yo = 1.2f; break; case P_SNOWMAN: yo = 1.0f; break; case P_HOUSE: yo = 0.9f; break;
     case P_FLAKE: yo = 0.05f; break; case P_DROP: yo = 0.1f; break; case P_CONFETTI: yo = 0.1f; break; case P_LEAFP: yo = 0.05f; break;
-    case P_KITE: yo = -0.3f; break; case P_DOT: yo = 0.0f; break; case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
+    case P_KITE: yo = -0.3f; break; case P_DOT: yo = 0.0f; break; case P_PINE: yo = 1.4f; break; case P_BLANKET: yo = 0.03f; break; case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
     case P_CARROT: yo = 0.2f; break; case P_BUBBLE: yo = p->p1 > 0.5f ? 1.0f : 0.25f; break;
     default: yo = 0.3f;
   }
@@ -649,6 +650,18 @@ static H propSDF(int pi, v3 pw) {
       }
     } break;
     case P_DOT: h = hm(h, mk(len(q) - 0.025f, M_PROP2, id)); break;
+    case P_PINE: {
+      h = hm(h, mk(sdCap(q, V(0, 0, 0), V(0, 0.45f, 0), 0.13f), M_TRUNK, id));
+      float d = sdTaper(q, V(0, 0.32f, 0), V(0, 1.5f, 0), 1.1f, 0.06f);
+      d = smin(d, sdTaper(q, V(0, 1.0f, 0), V(0, 2.15f, 0), 0.85f, 0.05f), 0.06f);
+      d = smin(d, sdTaper(q, V(0, 1.7f, 0), V(0, 2.75f, 0), 0.6f, 0.03f), 0.06f);
+      h = hm(h, mk(d, M_PROP, id));
+    } break;
+    case P_BLANKET: {
+      float d = sdBox(sub(q, V(0, 0.025f, 0)), V(0.64f, 0.02f, 0.64f), 0.012f);
+      int ix = (int)floorf((q.x + 0.64f) / 0.32f), iz = (int)floorf((q.z + 0.64f) / 0.32f);
+      h = hm(h, mk(d, ((ix + iz) & 1) ? M_PROP2 : M_PROP, id));
+    } break;
     case P_MOONREF: {
       float d = sdEll(sub(q, V(0, 0.015f, 0)), V(0.5f, 0.015f, 0.42f));
       d = smax(d, -sdEll(sub(q, V(0.22f, 0.015f, -0.12f)), V(0.43f, 0.05f, 0.37f)), 0.03f);
@@ -964,6 +977,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
           float a = atan2f(b.z, b.x);
           int seg = (int)floorf((a + 3.14159f) / 1.0472f) % 3;
           *ks = 0.5f; *shin = 60;
+          if (P->p2 > 0.5f) { *ks = 0.9f; *shin = 140; return col; }
           if (fabsf(b.y) > 0.38f) return srgb(1, 1, 1);
           return seg == 0 ? col : (seg == 1 ? srgb(1, 1, 1) : srgb(0.3f, 0.6f, 1.0f));
         }
@@ -983,6 +997,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
       if (P->type == P_CAKE) return srgb(0.6f, 0.8f, 1.0f);
       if (P->type == P_CASTLE) return srgb(0.95f, 0.45f, 0.4f);
       if (P->type == P_KITE) return srgb(1.0f, 0.85f, 0.2f);
+      if (P->type == P_BLANKET) return srgb(0.98f, 0.97f, 0.93f);
       if (P->type == P_DOT) return srgb(0.35f, 0.3f, 0.28f);
       return srgb(1.0f, 0.95f, 0.5f);
     case M_PROPGLOW:
