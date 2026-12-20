@@ -46,11 +46,13 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 19 dic | 20 | Avellana cuenta nueces (3D, Avellana, contar 1-5 y compartir) | No | Programado 18:00 por vidIQ (1TlmWcDu1ts) |
 | 20 dic | 21 | ¡A saltar en los charcos! (3D, Tito, contar 1-3, arcoíris) | No | Programado 18:00 por vidIQ (eJsJY9o_ZKQ) |
 | 21 dic | 22 | Wini y la luna (3D, Wini, torre de amigos) | No | Programado 18:00 por vidIQ (M2MTNnqS41I) |
+| 22 dic | 23 | Las flores de Pipa (3D, Pipa, colores y contar 1-5) | No | Programado 18:00 por vidIQ (IqK9K-qcLVI) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
+| 22 dic | Largo #10 (8:32, sin intro): nuevos La Navidad del valle y El picnic de Lola + repetidos (nieve, cumple, tren, luna, escondidas, noche) | Programado 20:00 por vidIQ (postId 7f0b6a92-568c-4e42-b027-d7e7301c4b8d) |
 | 21 dic | Largo #9 (8:34, sin intro): nuevos El barrilete de Pío y Las flores de Pipa + repetidos (playa, charcos, nueces, estrellas, Dino quiere volar, noche) | Programado 20:00 por vidIQ (p5-ncbIVPkU) |
 | 20 dic | Largo #8 (8:32): nuevos Wini y la luna y ¡A las escondidas! (rehecho) + repetidos (burbujas, pelota, huevo, carrera, ¿Quién es?, siesta) | Programado 20:00 por vidIQ (mqr3Wn1s14w) |
 | 19 dic | Largo #7 (8:46): nuevos El castillo de arena y ¡A saltar en los charcos! + repetidos (nieve, hojas, cumple, Nubi, tren, zanahoria) | Programado 20:00 por vidIQ (uvl8HtrOm84) |
@@ -76,7 +78,7 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 - El problema hoy es que nadie encuentra los videos, no la calidad.
 
 ### Cambios desde el 14 dic
-1. **Un video extra por día sin costo:** subir cada día (en la tanda de las 13:00) un cuento suelto horizontal (~1 min, ya renderizado en out/st_*_h.mp4), público, con título de búsqueda. Subidos: La gran carrera (14 dic, cd2QRxCEiXc), Dino quiere volar (15 dic, x-4qyyfC-mc), ¡Está nevando! (16 dic, nG7QFL0nO1s), ¡Sorpresa, Pío! (17 dic, CBhXxb24WZA), Buenas noches valle (18 dic, b5P-O6PKSNg), El tren de los amigos (19 dic, Cyj5SOiTjpo). Siguiente: Las burbujas de Tito. Orden: La gran carrera, Dino quiere volar, ¡Está nevando!, ¡Sorpresa, Pío!, Buenas noches valle, La zanahoria gigante, ¿Quién es?, ¡A bailar con Wini!, ¡Contamos globos!.
+1. **Un video extra por día sin costo:** subir cada día (en la tanda de las 13:00) un cuento suelto horizontal (~1 min, ya renderizado en out/st_*_h.mp4), público, con título de búsqueda. Subidos: La gran carrera (14 dic, cd2QRxCEiXc), Dino quiere volar (15 dic, x-4qyyfC-mc), ¡Está nevando! (16 dic, nG7QFL0nO1s), ¡Sorpresa, Pío! (17 dic, CBhXxb24WZA), Buenas noches valle (18 dic, b5P-O6PKSNg), El tren de los amigos (19 dic, Cyj5SOiTjpo), Las burbujas de Tito (20 dic, afrIg8TaQZ4). Siguiente: La zanahoria gigante, después ¡Shh! El Abuelo duerme, Avellana cuenta nueces, El castillo de arena, ¡A saltar en los charcos!, Wini y la luna, ¡A las escondidas!, El barrilete de Pío, Las flores de Pipa, La Navidad del valle (subirla el 23 o 24 dic), El picnic de Lola. Orden: La gran carrera, Dino quiere volar, ¡Está nevando!, ¡Sorpresa, Pío!, Buenas noches valle, La zanahoria gigante, ¿Quién es?, ¡A bailar con Wini!, ¡Contamos globos!.
 2. **Títulos con las palabras que buscan los padres al principio:** "Dibujos animados para niños", "Cuentos infantiles", "Canciones infantiles", "para dormir", y el nombre del cuento después. Ej.: "Cuento infantil en 3D: La gran carrera 🐢🐸 | Dibujos animados para niños".
 3. **Listas de reproducción** (las usa la tele para seguir reproduciendo): pedirle a Gabriel que cree en YouTube Studio "Cuentos en 3D" y "Videos largos para la tele"; después las lleno con Windsor (youtube_add_video_to_playlist).
 - Sigue pendiente de Gabriel: compartir los links en grupos de WhatsApp/Facebook y verificar el teléfono del canal (habilita miniaturas propias).
@@ -87,7 +89,8 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 - Nuevos (17 dic): st_playa (El castillo de arena, Lola; env beach con mar) y st_charcos (¡A saltar en los charcos!, Tito; lluvia y arcoíris). Props nuevos en r3d.c: 'castle' (castillo de arena) y 'wave' (ola); 'rock' con p1=1 usa el color dado. produce.py ahora muestra los números (1, 2, 3...) también en los Shorts.
 - Nuevos (18 dic): st_luna (Wini y la luna: torre de amigos y la luna en el charco; prop nuevo 'moonref' = reflejo de la luna) y st_escondite rehecho (ahora se esconden DETRÁS de los arbustos y la piedra, asoman orejas; Abuelo Musgo a la derecha). tl.py: las acciones aceptan 'dx'/'dz' para desplazar personajes.
 - Nuevos (19 dic): st_barrilete (El barrilete de Pío: viento, el barrilete queda en un árbol y Dino lo rescata; props 'kite' e hilo de 'dot') y st_flores (Las flores de Pipa: semillas, Nubi riega, 5 flores de colores con número y nombre del color).
-- Próximos protagonistas que faltan como Short: Abuelo Musgo (st_siesta), Lola en la playa (st_playa), Pipa (st_flores), Pío con el barrilete (st_barrilete), Avellana escondidas (st_escondite). Los Shorts tardan ~60 min: revisar cámaras 9:16 con imágenes sueltas antes (planos más cerrados que en 16:9).
+- Nuevos (20 dic): st_navidad (La Navidad del valle: pino con bolitas 1-4, Dino pone la estrella, luces, regalos del Abuelo Musgo) y st_picnic (El picnic de Lola: manzana, zanahoria, nueces, pastel; esperan a Pipa). Props nuevos: 'pine' (pino) y 'blanket' (mantel a cuadros); 'ball' con p2=1 es una bolita lisa brillante.
+- Próximos protagonistas que faltan como Short: Navidad (st_navidad, para el 23 o 24 dic), Abuelo Musgo (st_siesta), Lola en la playa (st_playa), Pío con el barrilete (st_barrilete), Lola picnic (st_picnic), Avellana escondidas (st_escondite). Los Shorts tardan ~60 min: revisar cámaras 9:16 con imágenes sueltas antes (planos más cerrados que en 16:9).
 - Juegos/canción/fijos: st_quien, seg_baile, seg_contar, seg_io (intro y cierre; ya renderizados, se reutilizan).
 - Short del día: `python3 produce.py seg <cuento> v 24` (~1 h de render). Largo: `python3 produce.py long largoNN seg_io_intro ... seg_io_outro` (los segmentos ya hechos se reutilizan; cada cuento nuevo ~10-15 min de render a 12 cuadros/s).
 - Revisar siempre unas imágenes sueltas antes del render completo.
