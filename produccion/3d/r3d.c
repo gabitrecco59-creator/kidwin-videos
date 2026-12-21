@@ -59,6 +59,21 @@ static float sdTaper(v3 p, v3 a, v3 b, float r1, float r2) {
   if ((y > 0 ? 1.f : -1.f) * a2 * y2 < k) return sqrtf(x2 + y2) * il2 - r1;
   return (sqrtf(x2 * a2 * il2) + y * rr) * il2 - r1;
 }
+static float sdTri2(float px, float py, float ax, float ay, float bx, float by, float cx, float cy) {
+  float e0x = bx - ax, e0y = by - ay, e1x = cx - bx, e1y = cy - by, e2x = ax - cx, e2y = ay - cy;
+  float v0x = px - ax, v0y = py - ay, v1x = px - bx, v1y = py - by, v2x = px - cx, v2y = py - cy;
+  float h0 = fminf(fmaxf((v0x * e0x + v0y * e0y) / (e0x * e0x + e0y * e0y), 0.f), 1.f);
+  float h1 = fminf(fmaxf((v1x * e1x + v1y * e1y) / (e1x * e1x + e1y * e1y), 0.f), 1.f);
+  float h2 = fminf(fmaxf((v2x * e2x + v2y * e2y) / (e2x * e2x + e2y * e2y), 0.f), 1.f);
+  float q0x = v0x - e0x * h0, q0y = v0y - e0y * h0, q1x = v1x - e1x * h1, q1y = v1y - e1y * h1, q2x = v2x - e2x * h2, q2y = v2y - e2y * h2;
+  float sg = (e0x * e2y - e0y * e2x) > 0 ? 1.f : -1.f;
+  float dx = q0x * q0x + q0y * q0y, dy = sg * (v0x * e0y - v0y * e0x);
+  float tx = q1x * q1x + q1y * q1y, ty = sg * (v1x * e1y - v1y * e1x);
+  if (tx < dx) dx = tx; if (ty < dy) dy = ty;
+  tx = q2x * q2x + q2y * q2y; ty = sg * (v2x * e2y - v2y * e2x);
+  if (tx < dx) dx = tx; if (ty < dy) dy = ty;
+  return -sqrtf(dx) * (dy > 0 ? 1.f : -1.f);
+}
 static float sdBox(v3 p, v3 b, float r) {
   v3 a = V(fabsf(p.x) - b.x, fabsf(p.y) - b.y, fabsf(p.z) - b.z);
   return len(V(fmaxf(a.x, 0), fmaxf(a.y, 0), fmaxf(a.z, 0))) + fminf(fmaxf(a.x, fmaxf(a.y, a.z)), 0) - r;
@@ -461,7 +476,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT, P_PINE, P_BLANKET };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT, P_PINE, P_BLANKET, P_BOAT };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -473,6 +488,7 @@ static float propRad(const Prop *p) {
     case P_MOONREF: return 0.6f;
     case P_KITE: return 1.05f; case P_DOT: return 0.05f;
     case P_PINE: return 1.75f; case P_BLANKET: return 0.95f;
+    case P_BOAT: return 0.8f;
     case P_CARROT: return 0.55f; case P_BUBBLE: return p->p1 > 0.5f ? 1.1f : 0.3f;
     default: return 1.0f;
   }
@@ -656,6 +672,16 @@ static H propSDF(int pi, v3 pw) {
       d = smin(d, sdTaper(q, V(0, 1.0f, 0), V(0, 2.15f, 0), 0.85f, 0.05f), 0.06f);
       d = smin(d, sdTaper(q, V(0, 1.7f, 0), V(0, 2.75f, 0), 0.6f, 0.03f), 0.06f);
       h = hm(h, mk(d, M_PROP, id));
+    } break;
+    case P_BOAT: {
+      float hull = fmaxf(sdEll(sub(q, V(0, 0.16f, 0)), V(0.55f, 0.2f, 0.24f)), q.y - 0.2f);
+      hull = fmaxf(hull, -sdEll(sub(q, V(0, 0.2f, 0)), V(0.47f, 0.08f, 0.17f)));
+      h = hm(h, mk(hull, M_PROP, id));
+      h = hm(h, mk(sdCap(q, V(-0.02f, 0.12f, 0), V(-0.02f, 0.95f, 0), 0.02f), M_TRUNK, id));
+      float d2 = sdTri2(q.x, q.y, 0.02f, 0.28f, 0.02f, 0.9f, 0.42f, 0.3f);
+      float wz = fabsf(q.z - 0.06f * sinf(3.14159f * fminf(fmaxf((q.y - 0.28f) / 0.62f, 0.f), 1.f)) * fminf(fmaxf(q.x / 0.4f, 0.f), 1.f)) - 0.01f;
+      float ox = fmaxf(d2, 0.f), oz = fmaxf(wz, 0.f);
+      h = hm(h, mk(fminf(fmaxf(d2, wz), 0.f) + sqrtf(ox * ox + oz * oz), M_PROP2, id));
     } break;
     case P_BLANKET: {
       float d = sdBox(sub(q, V(0, 0.025f, 0)), V(0.64f, 0.02f, 0.64f), 0.012f);
@@ -998,6 +1024,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
       if (P->type == P_CASTLE) return srgb(0.95f, 0.45f, 0.4f);
       if (P->type == P_KITE) return srgb(1.0f, 0.85f, 0.2f);
       if (P->type == P_BLANKET) return srgb(0.98f, 0.97f, 0.93f);
+      if (P->type == P_BOAT) return srgb(0.98f, 0.97f, 0.93f);
       if (P->type == P_DOT) return srgb(0.35f, 0.3f, 0.28f);
       return srgb(1.0f, 0.95f, 0.5f);
     case M_PROPGLOW:

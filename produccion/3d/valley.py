@@ -160,13 +160,13 @@ def follow(prop, actor, off=(0.0, 1.0, 0.5)):
     return prop
 
 
-def rain(s, actor, t0, t1, n=14, seed=5, spread=0.8, top=0.9, fall=2.6):
+def rain(s, actor, t0, t1, n=14, seed=5, spread=0.8, top=0.9, fall=2.6, kind='drop', col=(0.5, 0.7, 1.0)):
     import random
     rnd = random.Random(seed)
     for k in range(n):
         ox, oz = rnd.uniform(-spread, spread), rnd.uniform(-spread * 0.6, spread * 0.6)
         ph = rnd.random()
-        d = s.prop('drop', scale=1.0, col=(0.5, 0.7, 1.0))
+        d = s.prop(kind, scale=1.0 if kind == 'drop' else 1.5, col=col)
         d.base['visible'] = 0.0
         d.set(t0 + ph * 0.6, visible=1.0)
         d.set(t1, visible=0.0)
