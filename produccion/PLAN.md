@@ -48,6 +48,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 21 dic | 22 | Wini y la luna (3D, Wini, torre de amigos) | No | Programado 18:00 por vidIQ (M2MTNnqS41I) |
 | 22 dic | 23 | Las flores de Pipa (3D, Pipa, colores y contar 1-5) | No | Programado 18:00 por vidIQ (IqK9K-qcLVI) |
 | 23 dic | 24 | La Navidad del valle (3D, todos, arbolito y regalos) | No | Programado 18:00 por vidIQ (SY616FVL4xI) |
+| 24 dic | 25 | El muñeco de nieve de Dino (3D, Dino, Nochebuena) | No | Programado 18:00 por vidIQ (ODMiEuydbfY) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
