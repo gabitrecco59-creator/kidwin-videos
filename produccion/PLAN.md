@@ -54,6 +54,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | Fecha | Video | Estado |
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
+| 24 dic | Largo #12 de Nochebuena (8:34, sin intro): nuevos Las campanitas y Las galletitas de Avellana + La Navidad del valle y repetidos (estrellas, burbujas, zanahoria, nueces, noche) | Programado 20:00 por vidIQ (hBKHo5KkpEY); título y descripción con línea de IA corregidos con Windsor (gratis) |
 | 23 dic | Largo #11 (8:36, sin intro): nuevos El barquito de Tito y El muñeco de nieve de Dino + La Navidad del valle y repetidos (hojas, ¿Quién es?, carrera, siesta, noche) | Programado 20:00 por vidIQ (ddhGDkUJUpk) |
 | 22 dic | Largo #10 (8:32, sin intro): nuevos La Navidad del valle y El picnic de Lola + repetidos (nieve, cumple, tren, luna, escondidas, noche) | Programado 20:00 por vidIQ (r_wJGz16aQU) |
 | 21 dic | Largo #9 (8:34, sin intro): nuevos El barrilete de Pío y Las flores de Pipa + repetidos (playa, charcos, nueces, estrellas, Dino quiere volar, noche) | Programado 20:00 por vidIQ (p5-ncbIVPkU) |
