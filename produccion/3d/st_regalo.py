@@ -12,10 +12,10 @@ TITLE = 'El regalo de Pipa'
 HOOK = ['¿Qué hay', 'en el regalo?']
 END = '¡Gracias, Pipa!'
 GX, GZ, GS = 0.3, 0.1, 1.9                  # the gift
-PIPA_END = (-0.85, 0.15)
+PIPA_END = (-1.3, 0.15)
 ARRIVE = 9.4
 FRIENDS = ['avellana', 'lola', 'wini', 'pio', 'tito']
-SEAT = {'avellana': (-2.8, 0.1), 'lola': (-1.9, -1.25), 'wini': (0.3, -1.75), 'pio': (1.95, -1.25), 'tito': (2.9, 0.1)}
+SEAT = {'avellana': (-2.9, -0.85), 'lola': (-1.9, -1.25), 'wini': (0.3, -1.75), 'pio': (1.95, -1.25), 'tito': (2.9, 0.1)}
 HEAD = {'avellana': 1.35, 'lola': 1.75, 'wini': 1.75, 'pio': 1.05, 'tito': 0.95}
 GUESS = [('wini', 'ball', (1.0, 0.35, 0.35)), ('lola', 'carrot', None), ('tito', 'flower', (1.0, 0.5, 0.8)),
          ('pio', 'apple', None), ('avellana', 'nut', None)]
@@ -58,7 +58,7 @@ def build(aspect='h'):
         s0 = gorig(t)
         if t < ARRIVE:
             p = pipa.state(t)
-            s0['x'] = min(GX, p['x'] + 1.15)
+            s0['x'] = min(GX, p['x'] + 1.6)
             s0['z'] = GZ
             s0['rot'] = 0.05 * math.sin(t * 5)
         else:
@@ -210,8 +210,9 @@ def build(aspect='h'):
 
         def c(t, pos, tgt, fov):
             sh.append((t, 'cut', (pos, tgt, fov), (pos, tgt, fov)))
-        c(0.0, (-1.2, 1.3, 4.6), (-1.6, 0.8, 0.4), 66)
-        c(3.6, (-2.6, 1.0, 3.8), (-2.8, 0.6, 0.6), 62)
+        c(0.0, (-4.4, 1.2, 3.8), (-5.0, 0.6, 0.15), 62)
+        P1 = ((-0.6, 1.4, 4.4), (-0.6, 0.7, 0.15), 64)
+        sh.append((0.4, 'move', P1, P1, ARRIVE - 0.9))
         c(ARRIVE - 0.8, (0.0, 2.0, 6.6), (0.0, 0.8, -0.4), 72)
         for j, (who, kind, col) in enumerate(GUESS):
             sx, sz = SEAT[who]

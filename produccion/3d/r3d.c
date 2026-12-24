@@ -551,8 +551,8 @@ static H propSDF(int pi, v3 pw) {
     } break;
     case P_GIFT: {
       h = hm(h, mk(sdBox(sub(q, V(0, 0.3f, 0)), V(0.3f, 0.28f, 0.3f), 0.02f), M_PROP, id));
-      v3 lq = rotZ(sub(q, V(-0.33f, 0.6f, 0)), P->p1 * 1.2f);
-      lq = add(lq, V(0.33f, 0, 0));
+      v3 lq = rotZ(sub(q, V(-0.33f, 0.6f, 0)), -P->p1 * 1.9f);
+      lq = sub(lq, V(0.33f, 0, 0));
       h = hm(h, mk(sdBox(sub(lq, V(0, 0.04f, 0)), V(0.34f, 0.05f, 0.34f), 0.02f), M_PROP, id));
       h = hm(h, mk(sdBox(sub(q, V(0, 0.3f, 0)), V(0.07f, 0.3f, 0.31f), 0.0f), M_PROP2, id));
       h = hm(h, mk(sdBox(sub(q, V(0, 0.3f, 0)), V(0.31f, 0.3f, 0.07f), 0.0f), M_PROP2, id));
