@@ -50,6 +50,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 23 dic | 24 | La Navidad del valle (3D, todos, arbolito y regalos) | No | Programado 18:00 por vidIQ (SY616FVL4xI) |
 | 24 dic | 25 | El muñeco de nieve de Dino (3D, Dino, Nochebuena) | No | Programado 18:00 por vidIQ (ODMiEuydbfY) |
 | 25 dic | 26 | Las campanitas (3D, Abuelo Musgo y Dino, Navidad) | No | Programado 18:00 por vidIQ (dnaHfJR77Qg) |
+| 26 dic | 27 | El regalo de Pipa (3D, Pipa) | No | Programado 18:00 por vidIQ (jTwh1zlsDr0) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
