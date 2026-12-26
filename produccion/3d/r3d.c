@@ -476,7 +476,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT, P_PINE, P_BLANKET, P_BOAT, P_BELL, P_COOKIE, P_DRUM, P_BLOCK };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT, P_PINE, P_BLANKET, P_BOAT, P_BELL, P_COOKIE, P_DRUM, P_BLOCK, P_UMBRELLA };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -493,6 +493,7 @@ static float propRad(const Prop *p) {
     case P_COOKIE: return 0.3f;
     case P_DRUM: return 0.55f;
     case P_BLOCK: return 0.32f;
+    case P_UMBRELLA: return 0.8f;
     case P_CARROT: return 0.55f; case P_BUBBLE: return p->p1 > 0.5f ? 1.1f : 0.3f;
     default: return 1.0f;
   }
@@ -502,7 +503,7 @@ static v3 propCenter(const Prop *p) {
   switch (p->type) {
     case P_TREE: yo = 2.4f; break; case P_BALLOON: yo = 1.2f; break; case P_SNOWMAN: yo = 1.0f; break; case P_HOUSE: yo = 0.9f; break;
     case P_FLAKE: yo = 0.05f; break; case P_DROP: yo = 0.1f; break; case P_CONFETTI: yo = 0.1f; break; case P_LEAFP: yo = 0.05f; break;
-    case P_KITE: yo = -0.3f; break; case P_DOT: yo = 0.0f; break; case P_PINE: yo = 1.4f; break; case P_BLANKET: yo = 0.03f; break; case P_BELL: yo = 0.35f; break; case P_COOKIE: yo = 0.05f; break; case P_DRUM: yo = 0.22f; break; case P_BLOCK: yo = 0.18f; break; case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
+    case P_KITE: yo = -0.3f; break; case P_DOT: yo = 0.0f; break; case P_PINE: yo = 1.4f; break; case P_BLANKET: yo = 0.03f; break; case P_BELL: yo = 0.35f; break; case P_COOKIE: yo = 0.05f; break; case P_DRUM: yo = 0.22f; break; case P_BLOCK: yo = 0.18f; break; case P_UMBRELLA: yo = 0.85f; break; case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
     case P_CARROT: yo = 0.2f; break; case P_BUBBLE: yo = p->p1 > 0.5f ? 1.0f : 0.25f; break;
     default: yo = 0.3f;
   }
@@ -699,6 +700,16 @@ static H propSDF(int pi, v3 pw) {
       h = hm(h, mk(d, M_PROP, id));
       h = hm(h, mk(len(sub(b, V(0, 0.07f, 0))) - 0.07f, M_PROP2, id));
       h = hm(h, mk(sdTorus(sub(b, V(0, 0.62f, 0)), 0.06f, 0.02f), M_PROP2, id));
+    } break;
+    case P_UMBRELLA: {                                       /* origin at the handle */
+      v3 c = sub(q, V(0, 1.05f, 0));
+      float e = sdEll(c, V(0.62f, 0.34f, 0.62f));
+      float shell = fmaxf(fabsf(e) - 0.018f, -c.y);
+      float ang = atan2f(c.z, c.x);
+      h = hm(h, mk(shell, cosf(ang * 4.0f) > 0 ? M_PROP : M_PROP2, id));
+      h = hm(h, mk(sdCylY(q, 0.022f, 0.12f, 1.42f), M_TRUNK, id));
+      h = hm(h, mk(fmaxf(sdTorus(sub(q, V(0.07f, 0.12f, 0)), 0.07f, 0.022f), q.y - 0.12f), M_TRUNK, id));
+      h = hm(h, mk(len(sub(q, V(0, 1.43f, 0))) - 0.035f, M_PROP2, id));
     } break;
     case P_BLOCK: {                                          /* p1: roll (tumbling) */
       v3 b = rotZ(sub(q, V(0, 0.18f, 0)), P->p1);
@@ -1071,6 +1082,7 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
       if (P->type == P_COOKIE) return srgb(0.32f, 0.17f, 0.1f);
       if (P->type == P_DRUM) return srgb(0.95f, 0.78f, 0.3f);
       if (P->type == P_BLOCK) return srgb(0.98f, 0.97f, 0.92f);
+      if (P->type == P_UMBRELLA) return srgb(0.98f, 0.97f, 0.95f);
       if (P->type == P_DOT) return srgb(0.35f, 0.3f, 0.28f);
       return srgb(1.0f, 0.95f, 0.5f);
     case M_PROPGLOW:
