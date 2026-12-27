@@ -476,7 +476,7 @@ static H charSDF(int ci, v3 p) {
 
 // ---------------- props ----------------
 enum { P_EGG, P_BALL, P_APPLE, P_BALLOON, P_GIFT, P_STAR, P_HOUSE, P_TREE, P_CLOUD, P_FLOWER, P_ROCK, P_MUSHROOM,
-       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT, P_PINE, P_BLANKET, P_BOAT, P_BELL, P_COOKIE, P_DRUM, P_BLOCK, P_UMBRELLA };
+       P_PUDDLE, P_RAINBOW, P_CAKE, P_NUT, P_BUSH, P_NOTE, P_CARROT, P_MOON, P_SNOWMAN, P_HEART, P_DROP, P_CONFETTI, P_FLAKE, P_LEAFP, P_BUBBLE, P_CASTLE, P_WAVE, P_MOONREF, P_KITE, P_DOT, P_PINE, P_BLANKET, P_BOAT, P_BELL, P_COOKIE, P_DRUM, P_BLOCK, P_UMBRELLA, P_MAP, P_CHEST, P_BRUSH };
 static float propRad(const Prop *p) {
   switch (p->type) {
     case P_TREE: return 2.7f; case P_CLOUD: return 3.5f; case P_HOUSE: return 1.7f; case P_RAINBOW: return 4.7f;
@@ -494,6 +494,9 @@ static float propRad(const Prop *p) {
     case P_DRUM: return 0.55f;
     case P_BLOCK: return 0.32f;
     case P_UMBRELLA: return 0.8f;
+    case P_MAP: return 0.35f;
+    case P_CHEST: return 0.4f;
+    case P_BRUSH: return 0.45f;
     case P_CARROT: return 0.55f; case P_BUBBLE: return p->p1 > 0.5f ? 1.1f : 0.3f;
     default: return 1.0f;
   }
@@ -503,7 +506,7 @@ static v3 propCenter(const Prop *p) {
   switch (p->type) {
     case P_TREE: yo = 2.4f; break; case P_BALLOON: yo = 1.2f; break; case P_SNOWMAN: yo = 1.0f; break; case P_HOUSE: yo = 0.9f; break;
     case P_FLAKE: yo = 0.05f; break; case P_DROP: yo = 0.1f; break; case P_CONFETTI: yo = 0.1f; break; case P_LEAFP: yo = 0.05f; break;
-    case P_KITE: yo = -0.3f; break; case P_DOT: yo = 0.0f; break; case P_PINE: yo = 1.4f; break; case P_BLANKET: yo = 0.03f; break; case P_BELL: yo = 0.35f; break; case P_COOKIE: yo = 0.05f; break; case P_DRUM: yo = 0.22f; break; case P_BLOCK: yo = 0.18f; break; case P_UMBRELLA: yo = 0.85f; break; case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
+    case P_KITE: yo = -0.3f; break; case P_DOT: yo = 0.0f; break; case P_PINE: yo = 1.4f; break; case P_BLANKET: yo = 0.03f; break; case P_BELL: yo = 0.35f; break; case P_COOKIE: yo = 0.05f; break; case P_DRUM: yo = 0.22f; break; case P_BLOCK: yo = 0.18f; break; case P_UMBRELLA: yo = 0.85f; break; case P_MAP: yo = 0.2f; break; case P_CHEST: yo = 0.18f; break; case P_BRUSH: yo = 0.0f; break; case P_NOTE: yo = 0.5f; break; case P_STAR: yo = 0.5f; break; case P_HEART: yo = 0.45f; break; case P_FLOWER: yo = 0.15f; break;
     case P_CARROT: yo = 0.2f; break; case P_BUBBLE: yo = p->p1 > 0.5f ? 1.0f : 0.25f; break;
     default: yo = 0.3f;
   }
@@ -700,6 +703,32 @@ static H propSDF(int pi, v3 pw) {
       h = hm(h, mk(d, M_PROP, id));
       h = hm(h, mk(len(sub(b, V(0, 0.07f, 0))) - 0.07f, M_PROP2, id));
       h = hm(h, mk(sdTorus(sub(b, V(0, 0.62f, 0)), 0.06f, 0.02f), M_PROP2, id));
+    } break;
+    case P_MAP: {                                            /* upright sheet facing +z, red X */
+      h = hm(h, mk(sdBox(sub(q, V(0, 0.2f, 0)), V(0.26f, 0.19f, 0.006f), 0.006f), M_PROP, id));
+      v3 x = sub(q, V(0.1f, 0.24f, 0.012f));
+      v3 a1 = rotZ(x, 0.785f), a2 = rotZ(x, -0.785f);
+      float dx = fminf(sdBox(a1, V(0.06f, 0.012f, 0.004f), 0.002f), sdBox(a2, V(0.06f, 0.012f, 0.004f), 0.002f));
+      for (int k = 0; k < 4; k++) dx = fminf(dx, len(sub(q, V(-0.18f + 0.07f * k, 0.1f + 0.03f * (k % 2), 0.012f))) - 0.014f);
+      h = hm(h, mk(dx, M_PROP2, id));
+    } break;
+    case P_CHEST: {                                          /* p1: lid open */
+      v3 b = sub(q, V(0, 0.13f, 0));
+      h = hm(h, mk(sdBox(b, V(0.19f, 0.12f, 0.13f), 0.015f), M_PROP, id));
+      float band = fminf(sdBox(sub(b, V(0.12f, 0, 0)), V(0.02f, 0.125f, 0.135f), 0.004f), sdBox(sub(b, V(-0.12f, 0, 0)), V(0.02f, 0.125f, 0.135f), 0.004f));
+      band = fminf(band, sdBox(sub(b, V(0, 0.06f, 0.135f)), V(0.035f, 0.045f, 0.012f), 0.004f));
+      h = hm(h, mk(band, M_PROP2, id));
+      v3 l = rotX(sub(q, V(0, 0.25f, -0.13f)), P->p1 * 1.9f);
+      l = sub(l, V(0, 0, 0.13f));
+      float lid = fmaxf(fmaxf(sqrtf(l.y * l.y + l.z * l.z) - 0.13f, fabsf(l.x) - 0.19f), -l.y);
+      h = hm(h, mk(lid - 0.01f, M_PROP, id));
+      float lb = fmaxf(fmaxf(fabsf(sqrtf(l.y * l.y + l.z * l.z) - 0.13f) - 0.012f, fabsf(fabsf(l.x) - 0.12f) - 0.02f), -l.y);
+      h = hm(h, mk(lb, M_PROP2, id));
+    } break;
+    case P_BRUSH: {                                          /* toothbrush, origin at the handle end; p1: roll */
+      v3 r = rotZ(q, P->p1);
+      h = hm(h, mk(sdCap(r, V(0, 0, 0), V(0, 0.34f, 0), 0.022f), M_PROP, id));
+      h = hm(h, mk(sdBox(sub(r, V(0, 0.38f, 0.035f)), V(0.018f, 0.05f, 0.022f), 0.006f), M_WHITE, id));
     } break;
     case P_UMBRELLA: {                                       /* origin at the handle */
       v3 c = sub(q, V(0, 1.05f, 0));
@@ -1083,6 +1112,8 @@ static v3 propColor(int pi, v3 p, int m, float *ks, float *shin, float *wrap, fl
       if (P->type == P_DRUM) return srgb(0.95f, 0.78f, 0.3f);
       if (P->type == P_BLOCK) return srgb(0.98f, 0.97f, 0.92f);
       if (P->type == P_UMBRELLA) return srgb(0.98f, 0.97f, 0.95f);
+      if (P->type == P_MAP) return srgb(0.85f, 0.15f, 0.15f);
+      if (P->type == P_CHEST) return srgb(0.98f, 0.8f, 0.25f);
       if (P->type == P_DOT) return srgb(0.35f, 0.3f, 0.28f);
       return srgb(1.0f, 0.95f, 0.5f);
     case M_PROPGLOW:
