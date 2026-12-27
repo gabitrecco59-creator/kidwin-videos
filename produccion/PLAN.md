@@ -59,6 +59,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | Fecha | Video | Estado |
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
+| 29 dic | Largo #17 (8:34, sin intro): nuevos El tesoro escondido y Dino se lava los dientes + repetidos (hojas, ¿quién es?, zanahoria, castillo de arena, barrilete, siesta) | Programado 20:00 por vidIQ (Y5zlMEPYogQ) |
 | 28 dic | Largo #16 (8:14, sin intro): nuevos El paraguas de Lola y La carrera de barquitos + repetidos (regalo arreglado, burbujas, huevo, pelota, nueces, estrellas) | Programado 20:00 por vidIQ (Ygl-pbbkWmw) |
 | 27 dic | Largo #15 (8:32, sin intro): nuevos La torre de bloques y El circo del valle + repetidos (volar, escondidas, nieve, barquito, orquesta, buenas noches) | Programado 20:00 por vidIQ (rNPy9pxpv7o) |
 | 26 dic | Largo #14 (8:28, sin intro): nuevos Nubi y el arcoíris y ¿Dónde está Chispa? + repetidos (carrera, picnic, tren, charcos, ¡Sorpresa, Pío!, luna) | Programado 20:00 por vidIQ (7s6M-YCDqFg) |
