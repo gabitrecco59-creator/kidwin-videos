@@ -54,6 +54,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 27 dic | 28 | ¿Dónde está Chispa? (3D, Chispa) | No | Programado 18:00 por vidIQ (f_heinEmbfk) |
 | 28 dic | 29 | La torre de bloques (3D, Dino) | No | Programado 18:00 por vidIQ (fYQdVd2gDQo) |
 | 29 dic | 30 | El paraguas de Lola (3D, Lola) | No | Programado 18:00 por vidIQ (o1d092tXG6k) |
+| 30 dic | 31 | El tesoro escondido (3D, Wini y el mapa) | No | Programado 18:00 por vidIQ (ockrF44u3fU) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
