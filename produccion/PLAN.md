@@ -61,6 +61,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | --- | --- | --- |
 | 13 dic | Largo #1 (8:33): intro, huevo, pelota, ¿Quién es?, Nubi, ¡A bailar!, globos, cumple de Pío, buenas noches, cierre | Programado 20:00 por vidIQ (FhC0ii5ihl4) |
 | 29 dic | Largo #17 (8:34, sin intro): nuevos El tesoro escondido y Dino se lava los dientes + repetidos (hojas, ¿quién es?, zanahoria, castillo de arena, barrilete, siesta) | Programado 20:00 por vidIQ (Y5zlMEPYogQ) |
+| 30 dic | Largo #18 (8:28, sin intro): nuevos Los lunares de Pipa y Un día en el valle + repetidos (arcoíris, carrera, picnic, tren, ¡Sorpresa, Pío!, ¿Dónde está Chispa?) | Programado 20:00 por vidIQ (Nwwfc0bas3E) |
 | 28 dic | Largo #16 (8:14, sin intro): nuevos El paraguas de Lola y La carrera de barquitos + repetidos (regalo arreglado, burbujas, huevo, pelota, nueces, estrellas) | Programado 20:00 por vidIQ (Ygl-pbbkWmw) |
 | 27 dic | Largo #15 (8:32, sin intro): nuevos La torre de bloques y El circo del valle + repetidos (volar, escondidas, nieve, barquito, orquesta, buenas noches) | Programado 20:00 por vidIQ (rNPy9pxpv7o) |
 | 26 dic | Largo #14 (8:28, sin intro): nuevos Nubi y el arcoíris y ¿Dónde está Chispa? + repetidos (carrera, picnic, tren, charcos, ¡Sorpresa, Pío!, luna) | Programado 20:00 por vidIQ (7s6M-YCDqFg) |
@@ -115,6 +116,7 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 - Cuentos sueltos 16:9: ~30 vistas en total, siguen trayendo más vistas. Largos: ~26 vistas pero casi todo el tiempo de visualización (36 de 43 min; 23-29% de retención en los largos 10 y 11).
 - Conclusión: seguir con cuento suelto diario y largo diario; los temas de fecha especial funcionan, así que preparar Año Nuevo (cuenta regresiva 5-4-3-2-1 con fuegos de colores) para subir el 30 y 31 como cuento suelto, Short y dentro del largo. Los Shorts comunes casi no suman: se sigue esperando la respuesta de Gabriel sobre cambiarlos por un segundo cuento suelto.
 
+- st_anionuevo_h.mp4 ya pre-renderizado el 28 dic (listo para el largo #19 y el cuento suelto del 31).
 - Nuevos (28 dic): st_lunares (Los lunares de Pipa: se mira en el charco y se ve simple; le pintan lunares 1 rojo, 2 amarillo, 3 azul, 4 verde, 5 rosa y Dino una estrella; desfile) y st_undia (Un día en el valle: 1 la mañana desayuno, 2 el mediodía pelota, 3 la tarde merienda y atardecer, 4 la noche luna, Chispa y a dormir; el cielo cambia solo).
 - Nuevos (27 dic): st_tesoro (El tesoro escondido: el Abuelo le da un mapa a Wini; pistas 1 árbol, 2 piedra, 3 arbusto; Dino cava, sale un cofre, 3-2-1 y galletitas para todos) y st_dientes (Dino se lava los dientes: de noche no quiere; Lola y Wini muestran 1 arriba, 2 abajo... 5 brillan; cepillo gigante para Dino con muchas burbujas; a dormir). Props nuevos: 'map' (mapa con X), 'chest' (cofre; p1 = tapa), 'brush' (cepillo; p1 = giro).
 - Listo para el 31 dic: st_anionuevo (La fiesta de fin de año: globos, luces y torta; bailan; el Abuelo avisa; 5-4-3-2-1; fuegos de colores; abrazos y fiesta). Usarlo en la corrida del 29: Short ep32 (31 dic 18:00), dentro del largo del 31 y cuento suelto el 31.
