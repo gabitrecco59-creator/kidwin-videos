@@ -55,6 +55,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 28 dic | 29 | La torre de bloques (3D, Dino) | No | Programado 18:00 por vidIQ (fYQdVd2gDQo) |
 | 29 dic | 30 | El paraguas de Lola (3D, Lola) | No | Programado 18:00 por vidIQ (o1d092tXG6k) |
 | 30 dic | 31 | El tesoro escondido (3D, Wini y el mapa) | No | Programado 18:00 por vidIQ (ockrF44u3fU) |
+| 31 dic | 32 | La fiesta de fin de año (3D, todos, cuenta regresiva y fuegos) | No | Programado 18:00 por vidIQ (6SJQYIL5x1k) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
