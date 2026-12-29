@@ -147,3 +147,5 @@ Idea para más adelante: una recopilación por semana con los episodios nuevos, 
 - Retención baja (5-11% del video): con videos de 8 min la gente se va a los ~30 s. La intro de 16 s no ayuda.
 - 0 suscriptores, 0 me gusta todavía.
 - Cambios: (1) desde el largo #9 sin intro, arranca directo con el cuento nuevo; (2) seguir con un cuento suelto 16:9 por día, que es lo que mejor anda; (3) los Shorts se siguen haciendo porque lo pidió Gabriel, pero hay que avisarle que no están trayendo vistas.
+
+- OJO (29 dic): el Short vertical de Año Nuevo (noche + fuegos) tardó 2 h 37 min; título de YouTube máximo 100 caracteres (vidIQ lo rechaza si es más largo).
