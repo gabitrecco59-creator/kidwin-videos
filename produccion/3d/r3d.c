@@ -617,7 +617,7 @@ static H propSDF(int pi, v3 pw) {
       h = hm(h, mk(sdCap(q, V(0, 0, 0), V(0, 0.3f, 0), 0.08f), M_WHITE, id));
       h = hm(h, mk(smax(sdEll(sub(q, V(0, 0.32f, 0)), V(0.26f, 0.18f, 0.26f)), 0.3f - q.y, 0.02f), M_PROP, id));
     } break;
-    case P_PUDDLE: h = hm(h, mk(sdEll(sub(q, V(0, -0.02f, 0)), V(1.2f, 0.05f, 0.9f)), M_WATER, id)); break;
+    case P_PUDDLE: h = hm(h, mk(sdEll(sub(q, V(0, -0.02f, 0)), V(1.2f, 0.05f + 0.04f * P->p2, 0.9f)), P->p2 > 0.5f ? M_PROP : M_WATER, id)); break;
     case P_RAINBOW: {
       float rev = P->p1;
       float ang = atan2f(q.y, q.x);
@@ -832,7 +832,7 @@ static H propSDF(int pi, v3 pw) {
       h = hm(h, mk(sdTaper(q, V(0, 1.95f, 0.25f), V(0, 1.93f, 0.55f), 0.06f, 0.01f), M_PROP2, id));
       for (int s = -1; s <= 1; s += 2) h = hm(h, mk(len(sub(q, V(s * 0.11f, 2.03f, 0.26f))) - 0.04f, M_DARK, id));
     } break;
-    case P_DROP: h = hm(h, mk(sdEll(sub(q, V(0, 0.1f, 0)), V(0.08f, 0.1f, 0.08f)), M_WATER, id)); break;
+    case P_DROP: h = hm(h, mk(sdEll(sub(q, V(0, 0.1f, 0)), V(0.08f, 0.1f, 0.08f)), P->p2 > 0.5f ? M_PROP : M_WATER, id)); break;
     case P_CONFETTI: { v3 c = rotX(rotZ(sub(q, V(0, 0.1f, 0)), P->p1), P->p1 * 0.7f); h = hm(h, mk(sdBox(c, V(0.09f, 0.05f, 0.01f), 0.005f), M_PROPGLOW, id)); } break;
     case P_HEART: {
       v3 s3 = rotY(sub(q, V(0, 0.1f, 0)), P->p1);
