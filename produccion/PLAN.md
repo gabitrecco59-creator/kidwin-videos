@@ -57,6 +57,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 30 dic | 31 | El tesoro escondido (3D, Wini y el mapa) | No | Programado 18:00 por vidIQ (ockrF44u3fU) |
 | 31 dic | 32 | La fiesta de fin de año (3D, todos, cuenta regresiva y fuegos) | No | Programado 18:00 por vidIQ (6SJQYIL5x1k) |
 | 1 ene | 33 | Los sombreros de fiesta (3D, Avellana) | No | Programado 18:00 por vidIQ (WN7oXHPo3hw) |
+| 2 ene | 34 | El baño de Dino (3D, Dino) | No | Programado 18:00 por vidIQ (vfxgNebQnrk) |
 
 ### Videos largos 3D (20:00)
 | Fecha | Video | Estado |
@@ -66,6 +67,7 @@ Si Windsor no tiene cupo, usar vidIQ (`vidiq_social_post_draft_create` + `vidiq_
 | 30 dic | Largo #18 (8:28, sin intro): nuevos Los lunares de Pipa y Un día en el valle + repetidos (arcoíris, carrera, picnic, tren, ¡Sorpresa, Pío!, ¿Dónde está Chispa?) | Programado 20:00 por vidIQ (Nwwfc0bas3E) |
 | 31 dic | Largo #19 especial de Año Nuevo (8:32, sin intro): nuevos Los sombreros de fiesta, Grande y chiquito y La fiesta de fin de año + repetidos (flores, Nubi está triste, galletitas, charcos, Wini y la luna) | Programado 20:00 por vidIQ (ZbebEg_ojUE) |
 | 1 ene | Largo #20 (8:14, sin intro): nuevos ¡Somos 10! y El baño de Dino + repetidos (volar, escondidas, orquesta, huevo, barquito, estrellas) | Programado 20:00 por vidIQ (5KNmATLB-Jc) |
+| 2 ene | Largo #21 (8:30, sin intro): nuevos El jardín de Lola y ¡Shh! El abuelo duerme + repetidos (torre, regata, pelota, nueces, playa, barrilete) | Programado 20:00 por vidIQ (wuNLi2U7KGk) |
 | 28 dic | Largo #16 (8:14, sin intro): nuevos El paraguas de Lola y La carrera de barquitos + repetidos (regalo arreglado, burbujas, huevo, pelota, nueces, estrellas) | Programado 20:00 por vidIQ (Ygl-pbbkWmw) |
 | 27 dic | Largo #15 (8:32, sin intro): nuevos La torre de bloques y El circo del valle + repetidos (volar, escondidas, nieve, barquito, orquesta, buenas noches) | Programado 20:00 por vidIQ (rNPy9pxpv7o) |
 | 26 dic | Largo #14 (8:28, sin intro): nuevos Nubi y el arcoíris y ¿Dónde está Chispa? + repetidos (carrera, picnic, tren, charcos, ¡Sorpresa, Pío!, luna) | Programado 20:00 por vidIQ (7s6M-YCDqFg) |
