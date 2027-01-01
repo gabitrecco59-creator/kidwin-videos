@@ -47,7 +47,7 @@ def build(aspect='h'):
     dino = s.actor('dino', x=-9.2, z=-1.2, rot=1.57)
     pio = s.actor('pio', x=9.0, z=-0.4, rot=-1.57, scale=0.95)
     act = {'musgo': musgo, 'wini': wini, 'tito': tito, 'dino': dino, 'pio': pio}
-    for a, t in ((tito, 3.5), (dino, 11.9), (pio, 19.7)):
+    for a, t in ((tito, 3.5), (dino, 10.8), (pio, 19.7)):
         a.base['visible'] = 0.0
         a.set(t, visible=1.0)
     dr = s.prop('drum', x=DRUM[0], z=DRUM[1], scale=1.3, col=(0.35, 0.55, 1.0))
@@ -101,7 +101,7 @@ def build(aspect='h'):
     tito.face(11.7, -0.3)
     # 12-19: Dino stomps in
     dino.express(11.8, DUR, happy=1.0, mouth=0.7)
-    dino.walk(12.0, 15.0, -2.6, -1.0)
+    dino.walk(10.9, 15.0, -2.6, -1.0)
     for k in range(6):
         dino.hop(12.0 + 0.5 * k, height=0.2, dur=0.4)
     dino.face(15.05, 0.6)
@@ -169,7 +169,7 @@ def build(aspect='h'):
         c(0.0, (0.2, 2.2, 9.0), (0.0, 1.0, -0.4), 70)
         c(4.2, (1.6, 1.6, 6.4), (2.0, 1.0, 0.2), 70)
         c(7.0, (0.4, 1.5, 3.6), (-1.4, 1.4, 0.2), 66)
-        c(12.2, (-1.8, 1.7, 6.4), (-2.4, 1.4, -0.6), 70)
+        c(12.2, (-2.2, 1.7, 6.6), (-3.2, 1.3, -0.8), 70)
         c(15.2, (-0.4, 1.8, 6.6), (-0.8, 1.2, 0.0), 72)
         c(20.2, (2.4, 1.4, 5.6), (2.8, 1.0, 0.0), 70)
         c(23.4, (0.6, 1.9, 7.6), (0.6, 1.1, -0.2), 72)
